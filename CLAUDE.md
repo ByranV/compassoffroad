@@ -79,6 +79,14 @@ If you change the fall duration or touchdown keyframe, keep `IMPACT_MS` in step.
 
 ## Assets
 
+`assets/brand/` holds clean vector recreations of the original logos:
+- `compass-logo.svg`: the script "Compass" plus "OFF ROAD" on a tan sticker outline. Used in the header and side menu.
+- `compass-emblem.svg`: Africa in diamond-plate steel with a tan rim, compass rose, olive tyre track and the same wordmark. Used in the footer.
+
+Both embed their fonts as base64 so they render identically as `<img>`: Yellowtail for the script and Oswald 600 for "OFF ROAD" and N/E/S/W, both OFL licence. The Africa outline in the emblem was traced from the original raster emblem. The sticker outline is the lettering drawn with thick round-joined tan strokes behind the black text, so changing the wording keeps the look.
+
+The original low-resolution PNGs (`Compass-Off-Road_logo_v2.png`, `Compass-Off-Road_full_logo_v2.png` in `assets/uploads/2022/08/`) are kept for reference but no longer used. The favicons are still the original `cropped-compass-off_road_trailers-*.jpg` files.
+
 `assets/uploads/` mirrors the original WordPress `wp-content/uploads/YYYY/MM/` layout and is referenced through the `UP` prefix in `data.js`. Gallery thumbnails are the `-400x284.jpg` variants of each full image.
 
 ## Verifying changes

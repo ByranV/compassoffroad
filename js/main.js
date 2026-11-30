@@ -34,7 +34,7 @@
   const header = `
   <header class="site-header" id="siteHeader">
     <div class="container bar">
-      <a href="index.html" class="logo" aria-label="Compass Off Road home"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road Trailers" width="160" height="48"></a>
+      <a href="index.html" class="logo" aria-label="Compass Off Road home"><img src="assets/brand/compass-logo.svg" alt="Compass Off Road Trailers" width="424" height="110"></a>
       <ul class="main-menu" aria-label="Main">
         <li><a href="index.html" class="${act('index.html')}">Home</a></li>
         <li class="has-sub">
@@ -56,7 +56,7 @@
     </div>
   </header>
   <ul class="sidenav" id="mobileNav">
-    <li class="sn-head"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road"><button class="sidenav-close" aria-label="Close menu"><i class="material-icons">close</i></button></li>
+    <li class="sn-head"><img src="assets/brand/compass-logo.svg" alt="Compass Off Road" width="424" height="110"><button class="sidenav-close" aria-label="Close menu"><i class="material-icons">close</i></button></li>
     <li><a href="index.html" class="sidenav-close"><i class="material-icons">home</i>Home</a></li>
     <li class="sn-label">Our trailers</li>
     <li><ul class="sn-trailers">${MENU_TRAILERS.map(t => `<li><a class="sidenav-close" href="${specLink}#${t.id}">${t.name}<small>${t.sleepers} sleeper · ${t.doors}</small></a></li>`).join('')}
@@ -78,7 +78,7 @@
     <div class="container">
       <div class="grid">
         <div class="brand">
-          <img src="${UP}2022/08/Compass-Off-Road_full_logo_v2.png" alt="Compass Off Road" width="96" height="96" loading="lazy">
+          <img src="assets/brand/compass-emblem.svg" alt="Compass Off Road" width="532" height="566" loading="lazy">
           <p>Tried &amp; tested custom off road trailers, built to order in Rustenburg since 2008.</p>
           ${socialHTML()}
         </div>

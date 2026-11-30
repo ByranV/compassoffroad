@@ -244,8 +244,8 @@ img { max-width: 100%; height: auto; display: block; }
 .hero::after {
   content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(43,33,24,0) 0%, rgba(43,33,24,.15) 45%, rgba(30,24,16,.72) 100%),
-    linear-gradient(90deg, rgba(30,24,16,.35) 0%, rgba(30,24,16,0) 60%);
+    linear-gradient(180deg, rgba(39,30,22,0) 0%, rgba(39,30,22,.15) 45%, rgba(27,22,14,.72) 100%),
+    linear-gradient(90deg, rgba(27,22,14,.35) 0%, rgba(27,22,14,0) 60%);
 }
 .hero .container { padding-top: 48px; padding-bottom: 28px; }
 .hero { --h1fs: clamp(60px, 16vw, 132px); }  /* heading size; the iPad/desktop flag is sized from this */
@@ -470,7 +470,7 @@ img { max-width: 100%; height: auto; display: block; }
 .site-footer a { color: #efe7d6; }
 .site-footer a:hover { color: var(--amber); }
 .site-footer .links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-.site-footer .brand img { width: 96px; margin-bottom: 14px; }
+.site-footer .brand img { width: 130px; height: auto; margin-bottom: 14px; }
 .site-footer .brand p { max-width: 320px; }
 .site-footer .legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: #9e937f; }
 .site-footer .legal a { color: #bfb39c; }
