@@ -22,25 +22,36 @@
   <main>
     <!-- Hero -->
     <section class="hero intro" id="hero">
-      <!-- Intro animation (plays once, then stays still): the camera drops onto the caravan, lands with a bump,
-           dust kicks up and settles. Image motion is CSS (.hero-scene); the dust is drawn on .hero-dust by main.js. -->
+      <!-- Pending state is set while parsing so the trailer starts above the frame (no flash of the landed scene).
+           Without JS this never runs, and the scene simply shows the trailer landed. -->
+      <script>document.currentScript.parentElement.classList.add('pending');</script>
+      <!-- Intro animation (plays once, then stays still): the trailer falls from the sky, touches down on the sand,
+           its suspension bounces, then dust bursts out and settles. Three aligned full-frame layers (same size,
+           same object-fit), cut from the original header video: background, ground shadow, trailer.
+           Motion is CSS (see style.css "Home hero intro"); the dust is drawn on .hero-dust by main.js. -->
       <div class="hero-scene" aria-hidden="true">
-        <img class="hero-img" src="assets/uploads/2022/08/compass_off_road_trailers_header_final.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-img hero-plate" src="assets/uploads/2022/08/hero-plate.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-img hero-shadow" src="assets/uploads/2022/08/hero-shadow.webp" alt="" decoding="async">
+        <img class="hero-img hero-trailer" src="assets/uploads/2022/08/hero-trailer.webp" alt="" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-haze" aria-hidden="true"></div>
       <canvas class="hero-dust" aria-hidden="true"></canvas>
-      <!-- Waving South African flag, top right. main.js slices .flag-cloth into strips that ripple;
-           without JS the whole flag still shows (static) from the background image. -->
-      <figure class="hero-flag" role="img" aria-label="South African flag. Proudly South African.">
-        <div class="flag-mount">
-          <span class="flag-pole" aria-hidden="true"></span>
-          <div class="flag-cloth" aria-hidden="true"></div>
-        </div>
-        <figcaption>Proudly South African</figcaption>
-      </figure>
       <div class="container on-dark">
         <span class="eyebrow">Tried &amp; tested since 2008</span>
-        <h1>Custom off road <em>trailers</em></h1>
+        <div class="hero-title">
+          <h1>Custom off road <em>trailers</em></h1>
+          <!-- Waving South African flag.
+               iPad & desktop: at the right, level with and the same height as the "CUSTOM OFF" line.
+               Phones: small, top right of the text block.
+               main.js slices .flag-cloth into strips that ripple; without JS the flag still shows (static). -->
+          <figure class="hero-flag" role="img" aria-label="South African flag. Proudly South African.">
+            <div class="flag-mount">
+              <span class="flag-pole" aria-hidden="true"></span>
+              <div class="flag-cloth" aria-hidden="true"></div>
+            </div>
+            <figcaption>Proudly <span class="nowrap">South African</span></figcaption>
+          </figure>
+        </div>
         <p class="lead">Comfortable, durable and practical 4x4 trailers — proudly built to order in Rustenburg and proven across Botswana, Namibia and Mozambique.</p>
         <div class="btn-row">
           <a href="#trailers" class="btn-c btn-amber">Explore trailers<i class="material-icons">arrow_forward</i></a>

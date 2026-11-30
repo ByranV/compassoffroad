@@ -248,7 +248,8 @@ img { max-width: 100%; height: auto; display: block; }
     linear-gradient(90deg, rgba(30,24,16,.35) 0%, rgba(30,24,16,0) 60%);
 }
 .hero .container { padding-top: 48px; padding-bottom: 28px; }
-.hero h1 { color: #fff; font-size: clamp(60px, 16vw, 132px); line-height: .88; max-width: 10ch; }
+.hero { --h1fs: clamp(60px, 16vw, 132px); }  /* heading size; the iPad/desktop flag is sized from this */
+.hero h1 { color: #fff; font-size: var(--h1fs); line-height: .88; max-width: 10ch; }
 .hero h1 em { font-style: normal; color: var(--amber); }
 .hero .lead { font-size: clamp(16px, 2.2vw, 20px); color: #efe7d6; max-width: 520px; margin: 18px 0 24px; }
 .hero .btn-row .btn-c { flex: 1 1 auto; }
@@ -725,7 +726,7 @@ button, input, select, textarea { font: inherit; }
 @media (max-height: 500px) and (orientation: landscape) {
   .hero { min-height: 0; }
   .hero .container { padding-top: 32px; padding-bottom: 24px; }
-  .hero h1 { font-size: clamp(40px, 7vw, 64px); }
+  .hero { --h1fs: clamp(40px, 7vw, 64px); }
   .hero-stats { grid-template-columns: repeat(4, 1fr); margin-top: 20px; }
   .page-hero { min-height: 240px; }
   .modal { max-height: 94%; top: 3% !important; }
@@ -764,72 +765,98 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 767px) { .to-top { display: none; } }
 
 /* =========================================================
-   Home hero intro animation (replaces the old background video)
-   Timeline (JS adds .play once the image has loaded):
-     0.0s  camera starts high, zoomed in, warm/dusty tint, text fades up
-     1.9s  impact: camera lands with a small bump; JS fires the dust burst
-     ~5.5s dust and haze have settled; everything rests on the final, static frame
+   Home hero intro animation
+   Three aligned full-frame layers in .hero-scene (same size + object-fit, so they always line up):
+     .hero-plate (sand, sky, mountains)  ·  .hero-shadow (trailer's ground shadow)  ·  .hero-trailer (cut-out)
+   Timeline (JS adds .play once the layers have loaded; .pending is set in the HTML while parsing):
+     0.00s  trailer hangs above the frame, warm dusty tint, text fades up
+     0.35s  trailer starts falling (gravity: accelerates); its shadow grows on the sand beneath it
+     1.30s  TOUCHDOWN: wheels hit the ground, suspension squashes and rebounds, camera jolts;
+            JS fires the dust burst at the wheels (IMPACT_MS in main.js must match)
+     ~5.2s  dust and haze have settled; everything rests static (.done)
    ========================================================= */
 .hero-scene { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -3; overflow: hidden; background: var(--coffee); }
 .hero-img {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;
-  transform-origin: 57% 86%; /* the caravan's wheel, so the "drop" lands on it */
-  will-change: transform;
 }
-@media (max-width: 767px) { .hero-img { object-position: 62% 50%; } } /* keep the caravan in frame on tall phone screens */
+@media (max-width: 767px) { .hero-img { object-position: 62% 50%; } } /* keep the trailer in frame on tall phone screens */
+.hero-trailer { transform-origin: 56% 93%; will-change: transform; }  /* ground contact: suspension squashes from here */
+.hero-shadow { transform-origin: 56% 93%; }
 /* Warm dusty tint over the scene that clears as the dust settles (opacity is cheaper to animate than filter) */
 .hero-scene::after {
   content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
-  background: linear-gradient(180deg, rgba(60,42,24,.55), rgba(120,86,48,.45));
+  background: linear-gradient(180deg, rgba(60,42,24,.45), rgba(120,86,48,.4));
   opacity: 0;
 }
 .hero-haze {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none; opacity: 0;
   background:
-    radial-gradient(ellipse 60% 42% at 57% 80%, rgba(222,188,138,.9), rgba(222,188,138,0) 70%),
+    radial-gradient(ellipse 60% 42% at 57% 82%, rgba(222,188,138,.9), rgba(222,188,138,0) 70%),
     radial-gradient(ellipse 90% 45% at 50% 100%, rgba(205,170,120,.55), rgba(205,170,120,0) 75%);
 }
 .hero-dust { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .hero .container { position: relative; z-index: 1; }
 
-/* Before .play: hold the opening frame (only for the instant before the image loads) */
-.hero.intro:not(.play):not(.done) .hero-img { transform: translateY(-7%) scale(1.14); }
-.hero.intro:not(.play):not(.done) .hero-scene::after { opacity: 1; }
-.hero.intro:not(.play):not(.done) .container > * { opacity: 0; }
+/* Waiting for the layers to load: trailer above the frame, shadow and text hidden */
+.hero.intro.pending:not(.play):not(.done) .hero-trailer { transform: translateY(-104%); }
+.hero.intro.pending:not(.play):not(.done) .hero-shadow { opacity: 0; }
+.hero.intro.pending:not(.play):not(.done) .hero-scene::after { opacity: 1; }
+.hero.intro.pending:not(.play):not(.done) .container > * { opacity: 0; }
 
-.hero.intro.play .hero-img { animation: heroDrop 3.6s both; }
-.hero.intro.play .hero-scene::after { animation: heroTint 4.8s ease-out both; }
-.hero.intro.play .hero-haze { animation: heroHaze 3.8s 1.8s ease-out both; }
-.hero.intro.play .container > * { animation: heroText .9s var(--ease) both; }
-.hero.intro.play .container > *:nth-child(1) { animation-delay: .15s; }
-.hero.intro.play .container > *:nth-child(2) { animation-delay: .3s; }
-.hero.intro.play .container > *:nth-child(3) { animation-delay: .5s; }
-.hero.intro.play .container > *:nth-child(4) { animation-delay: .7s; }
-.hero.intro.play .container > *:nth-child(5) { animation-delay: .9s; }
+.hero.intro.play .hero-trailer { animation: trailerFall 2.1s both; }
+.hero.intro.play .hero-shadow { animation: shadowGrow 2.1s both; }
+.hero.intro.play .hero-scene { animation: cameraJolt .5s 1.3s both; }
+.hero.intro.play .hero-scene::after { animation: heroTint 4.2s ease-out both; }
+.hero.intro.play .hero-haze { animation: heroHaze 3.8s 1.25s ease-out both; }
+.hero.intro.play .container > :not(.hero-flag) { animation: heroText .9s var(--ease) both; }
+.hero.intro.play .container > .eyebrow { animation-delay: .15s; }
+.hero.intro.play .container > .hero-title { animation-delay: .3s; }
+.hero.intro.play .container > .lead { animation-delay: .5s; }
+.hero.intro.play .container > .btn-row { animation-delay: .7s; }
+.hero.intro.play .container > .hero-stats { animation-delay: .9s; }
 
-@keyframes heroDrop {
-  0%   { transform: translateY(-7%) scale(1.14); animation-timing-function: cubic-bezier(.55, 0, .9, .45); } /* falling: accelerates */
-  52%  { transform: translateY(1.2%) scale(1.02); animation-timing-function: cubic-bezier(.2, .6, .35, 1); } /* impact */
-  63%  { transform: translateY(-.6%) scale(1.012); animation-timing-function: ease-in-out; }              /* bounce */
-  74%  { transform: translateY(.25%) scale(1.004); animation-timing-function: ease-in-out; }
-  86%  { transform: translateY(0) scale(1); }
+/* 2.1s: 0-16.7% hang · 16.7-61.9% free fall · 61.9% touchdown · then suspension squash/rebound and settle */
+@keyframes trailerFall {
+  0%     { transform: translateY(-104%); }
+  16.7%  { transform: translateY(-104%); animation-timing-function: cubic-bezier(.5, 0, 1, .55); }   /* gravity */
+  61.9%  { transform: translateY(0) scaleY(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); } /* wheels touch the sand */
+  67%    { transform: translateY(.5%) scaleY(.965); animation-timing-function: ease-out; }           /* suspension compresses */
+  76%    { transform: translateY(-1.8%) scaleY(1.01); animation-timing-function: ease-in-out; }      /* rebound */
+  85%    { transform: translateY(.3%) scaleY(.99); animation-timing-function: ease-in-out; }
+  93%    { transform: translateY(-.3%) scaleY(1); animation-timing-function: ease-in-out; }
+  100%   { transform: none; }
+}
+/* Shadow sharpens and grows as the trailer approaches the ground */
+@keyframes shadowGrow {
+  0%, 16.7% { opacity: 0; transform: scale(.55, .4); animation-timing-function: cubic-bezier(.5, 0, 1, .55); }
+  61.9%     { opacity: 1; transform: none; }
+  67%       { opacity: 1; transform: scale(1.02, 1); }
+  76%       { opacity: .9; transform: scale(.985, .97); }
+  100%      { opacity: 1; transform: none; }
+}
+@keyframes cameraJolt { /* slight zoom hides the frame edges while it shakes */
+  0%   { transform: scale(1.015); }
+  20%  { transform: translateY(.6%) scale(1.015); }
+  45%  { transform: translateY(-.35%) scale(1.015); }
+  70%  { transform: translateY(.15%) scale(1.008); }
   100% { transform: none; }
 }
-@keyframes heroTint { 0% { opacity: 1; } 35% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes heroTint { 0% { opacity: 1; } 35% { opacity: .5; } 100% { opacity: 0; } }
 @keyframes heroHaze { 0% { opacity: 0; } 8% { opacity: .9; } 30% { opacity: .65; } 100% { opacity: 0; } }
 @keyframes heroText { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-/* Finished (or skipped): rest on the static final frame */
-.hero.intro.done .hero-img { animation: none; transform: none; will-change: auto; }
+/* Finished (or skipped): rest on the static landed scene */
+.hero.intro.done .hero-trailer, .hero.intro.done .hero-shadow, .hero.intro.done .hero-scene { animation: none; transform: none; opacity: 1; will-change: auto; }
 .hero.intro.done .hero-scene::after, .hero.intro.done .hero-haze { animation: none; opacity: 0; }
 .hero.intro.done .hero-dust { display: none; }
 .hero.intro.done .container > * { animation: none; opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero.intro .hero-img, .hero.intro .hero-scene::after, .hero.intro .hero-haze, .hero.intro .container > * { animation: none !important; transform: none !important; }
+  .hero.intro .hero-trailer, .hero.intro .hero-shadow, .hero.intro .hero-scene, .hero.intro .hero-scene::after,
+  .hero.intro .hero-haze, .hero.intro .container > * { animation: none !important; transform: none !important; }
   .hero.intro .hero-scene::after, .hero.intro .hero-haze { opacity: 0 !important; }
-  .hero.intro .container > * { opacity: 1 !important; }
+  .hero.intro .hero-shadow, .hero.intro .container > * { opacity: 1 !important; }
   .hero-dust { display: none; }
 }
 
@@ -873,15 +900,32 @@ button, input, select, textarea { font: inherit; }
    sine-like wave, delayed by its distance from the pole, and swings further the further it is
    from the pole; a moving light/shade pass fakes the fabric folds.
    ========================================================= */
+/* Placement:
+     phone & tablet (< 1024px): absolute, top right of the hero text block (inside .container)
+     desktop (>= 1024px): a second grid column beside the heading, vertically centred on "Custom off road trailers" */
 .hero-flag {
   --fw: clamp(68px, 9vw, 132px);                 /* flag width; height is 2:3 of it */
   position: absolute; z-index: 2; margin: 0;
-  top: clamp(14px, 2.6vw, 30px);
-  right: max(16px, env(safe-area-inset-right, 0px));
+  top: 16px;
+  right: max(20px, env(safe-area-inset-right, 0px));   /* same as the container's side padding */
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   pointer-events: none;
 }
 @media (min-width: 768px) { .hero-flag { right: max(32px, env(safe-area-inset-right, 0px)); } }
+/* iPad & desktop: pin the flag to the right of the heading's first line ("CUSTOM OFF") and make the stack
+   (flag + caption) exactly as tall as those capital letters. Measured for Bebas Neue at line-height .88:
+   caps start 0.0227em below the heading's top and are 0.712em tall. Caption is a fixed 24px, gap 8px,
+   so the flag's height is the rest (width = height x 1.5). Short landscape screens keep the phone layout. */
+@media (min-width: 768px) and (min-height: 501px) {
+  .hero-title { position: relative; }
+  .hero-title .hero-flag {
+    --cap: calc(var(--h1fs) * .712);
+    --fw: calc((var(--cap) - 32px) * 1.5);
+    top: calc(var(--h1fs) * .0227); right: 0;
+    height: var(--cap); gap: 8px; justify-content: space-between;
+  }
+  .hero-title .hero-flag figcaption { font-size: clamp(10px, 1vw, 12px); line-height: 14px; padding: 5px 12px; }
+}
 .flag-mount { position: relative; padding-left: 6px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
 .flag-pole {
   position: absolute; left: 0; top: -6px; width: 4px; height: calc(var(--fw) * .667 + 26px);
@@ -937,8 +981,20 @@ button, input, select, textarea { font: inherit; }
 /* Off screen (scrolled past): stop waving to save battery */
 .hero-flag.paused .flag-strip, .hero-flag.paused .flag-strip::after { animation-play-state: paused; }
 
-/* Keep the headline clear of the flag on narrow phones */
-@media (max-width: 599px) { .hero .container { padding-top: calc(clamp(68px, 9vw, 132px) * .667 + 80px); } }
+/* Phones (portrait, and landscape phones with short screens): flag at half size, caption on two lines */
+@media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
+  .hero-flag { --fw: 34px; gap: 5px; top: 14px; }
+  .flag-mount { padding-left: 4px; filter: drop-shadow(0 3px 7px rgba(0,0,0,.35)); }
+  .flag-pole { width: 3px; top: -4px; height: calc(var(--fw) * .667 + 14px); }
+  .flag-pole::before { width: 6px; height: 6px; margin-left: -3px; top: -5px; }
+  .hero-flag figcaption {
+    font-size: 8px; letter-spacing: .1em; line-height: 1.25; white-space: normal; max-width: 106px;
+    padding: 4px 8px; border-radius: 9px;
+  }
+  .hero-flag figcaption::before { width: 4px; height: 4px; margin-right: 4px; }
+}
+/* Keep the headline clear of the (now small) flag on phones */
+@media (max-width: 767px) { .hero .container { padding-top: 92px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-flag, .hero.intro .hero-flag { opacity: 1 !important; animation: none !important; transform: none !important; }
@@ -960,3 +1016,4 @@ button, input, select, textarea { font: inherit; }
   /* If the message card is the taller one, let the map grow so both cards end flush */
   .contact-grid > .contact-info-card > .map-wrap { flex: 1 0 auto; }
 }
+.hero-flag figcaption .nowrap { white-space: nowrap; }

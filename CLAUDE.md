@@ -54,13 +54,28 @@ Missing thumbnail sizes come back from YouTube as a 120×90 grey placeholder rat
 
 ## Home hero intro
 
-The home hero has no video. It is a one-shot animation over a still of the caravan (`compass_off_road_trailers_header_final.jpg`, the last frame of the original header video, which is no longer used).
+The home hero has no video. It is a one-shot animation built from three aligned full-frame layers in `.hero-scene`, all 1920×800 with the same `object-fit` and `object-position` so they always line up. They were cut from the original header video (`compass_off_road_trailers_header_800h_s.mp4`, no longer used):
+- `hero-plate.jpg`: the empty scene (video frame at 2.1s, before the trailer appears).
+- `hero-shadow.webp`: the trailer's ground shadow (darkened sand) as dark alpha.
+- `hero-trailer.webp`: the trailer cut-out.
 
-`wireHeroIntro` in `main.js` adds `.play` to `.hero.intro` once the image loads (or after 2.5s). That class runs CSS keyframes in `style.css` (section "Home hero intro"): `heroDrop`, a 3.6s camera drop with impact at 52%; the tint; the haze; and the text fade-in. At impact (`IMPACT_MS`) the script draws a dust burst on `canvas.hero-dust`. Particle sources are photo coordinates (0–1) mapped to the screen through `object-fit: cover` and `object-position`. At `TOTAL_MS` it swaps `.play` for `.done`, which leaves everything static with no animations running.
+Composited together they reproduce the video's final frame. If the photo changes, these must be regenerated together.
 
-The waving South African flag in the hero's top right (`figure.hero-flag`, artwork `assets/flags/za.svg`, public domain from Wikimedia Commons) is sliced into strips by `wireHeroFlag`. Each strip gets `--i` (wave delay), `--amp` (swing grows away from the pole), an exact width (`--fw / N + 1px` with `-1px` margin) and a background offset. The flag keeps waving after the intro ends, pauses when scrolled off screen, and is static under reduced motion. On screens under 600px the hero's top padding is increased so the headline clears it.
+An inline script in the hero adds `.pending` while the page parses, so the trailer starts above the frame. Without JS there's no `.pending`, and the landed scene simply shows. `wireHeroIntro` adds `.play` once all three layers load, or after 2.5s. That runs the CSS keyframes in `style.css` (section "Home hero intro"):
+- `trailerFall` (2.1s): hang, gravity fall, touchdown at 61.9% (1.3s), then suspension squash and rebound.
+- `shadowGrow`: the shadow forms as the trailer approaches.
+- `cameraJolt` at impact.
+- The tint, haze and text fade-in.
 
-If you change the drop duration or impact keyframe, keep `IMPACT_MS` in step. If you change the photo, update `transform-origin` and the dust `sources`. Reduced-motion visitors skip straight to `.done`.
+The dust on `canvas.hero-dust` fires when the `trailerFall` animation's own `currentTime` reaches `IMPACT_MS`, read via `getAnimations()`, not on a timer. This keeps it exactly on touchdown even if the browser starts the CSS animation late. Particle `sources` are photo coordinates (0–1) mapped to the screen through `object-fit: cover`. `TOTAL_MS` after start, `.done` leaves everything static.
+
+The waving South African flag (`figure.hero-flag`, artwork `assets/flags/za.svg`, public domain from Wikimedia Commons) sits in `.hero-title` next to the h1. Its placement depends on screen size:
+- **iPad and desktop (≥768px wide and >500px tall):** pinned to the right of the heading's first line, "CUSTOM OFF". The flag plus caption stack is exactly as tall as those capitals: flag top on the cap line, caption bottom on the baseline. Everything is derived from `--h1fs`, the heading font size set on `.hero`, using the Bebas Neue measurements: caps start 0.0227em below the h1 top and are 0.712em tall. The caption is a fixed 24px with an 8px gap, and the flag gets the remaining height. If the heading font, its line-height or the caption size changes, re-measure these numbers.
+- **Phones (<768px, or short landscape screens):** `.hero-title` isn't positioned, so the flag sits small at the top right of the text block. `--fw` is 34px, and the caption wraps as "Proudly / South African" (`.nowrap` span).
+
+`wireHeroFlag` slices the flag into strips. Each strip gets `--i` (wave delay), `--amp` (swing grows away from the pole), an exact width (`--fw / N + 1px` with `-1px` margin) and a background offset. The flag keeps waving after the intro, pauses when scrolled off screen, and is static under reduced motion.
+
+If you change the fall duration or touchdown keyframe, keep `IMPACT_MS` in step. Reduced-motion visitors skip straight to `.done`.
 
 ## Assets
 

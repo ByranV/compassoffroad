@@ -36,6 +36,7 @@
     <div class="container bar">
       <a href="index.html" class="logo" aria-label="Compass Off Road home"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road Trailers" width="160" height="48"></a>
       <ul class="main-menu" aria-label="Main">
+        <li><a href="index.html" class="${act('index.html')}">Home</a></li>
         <li class="has-sub">
           <a href="${specLink}" class="${act(specLink)}" aria-haspopup="true">Trailers<i class="material-icons">expand_more</i></a>
           <ul class="submenu">
@@ -317,17 +318,18 @@
   }
 
   /* ---------- Home hero intro ----------
-     Plays once: CSS drops the camera onto the caravan (.play, see style.css "Home hero intro"),
-     this kicks up dust at the wheels on impact, then .done leaves the final frame static. */
+     Plays once: CSS drops the trailer out of the sky onto the sand (.play, see style.css "Home hero intro");
+     at touchdown this kicks up dust at the wheels; then .done leaves the landed scene static. */
   function wireHeroIntro() {
     const hero = document.querySelector('.hero.intro');
     if (!hero) return;
-    const img = hero.querySelector('.hero-img');
+    const layers = [...hero.querySelectorAll('.hero-scene img')];
+    const img = hero.querySelector('.hero-plate') || layers[0];   // used to map photo coordinates to the screen
     const canvas = hero.querySelector('.hero-dust');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const IMPACT_MS = 1870;   // 52% of the 3.6s heroDrop animation
-    const TOTAL_MS = 5800;    // when everything has settled
-    const finish = () => { hero.classList.remove('play'); hero.classList.add('done'); };
+    const IMPACT_MS = 1300;   // touchdown = 61.9% of the 2.1s trailerFall animation
+    const TOTAL_MS = 5200;    // when the dust and haze have settled
+    const finish = () => { hero.classList.remove('play', 'pending'); hero.classList.add('done'); };
 
     if (reduce) { finish(); return; }
 
@@ -335,15 +337,25 @@
     const start = () => {
       if (started) return; started = true;
       hero.classList.add('play');
-      setTimeout(() => dustBurst(), IMPACT_MS);
-      setTimeout(finish, TOTAL_MS);
+      // Fire the dust exactly when the wheels touch the sand: follow the trailerFall animation's own clock
+      // (the browser can start a CSS animation a few frames after .play is added). Timer fallback without Web Animations.
+      const trailer = hero.querySelector('.hero-trailer');
+      const t0 = performance.now();
+      let fired = false;
+      const fire = () => { if (fired) return; fired = true; dustBurst(); setTimeout(finish, TOTAL_MS - IMPACT_MS); };
+      const watch = () => {
+        const a = trailer && trailer.getAnimations && trailer.getAnimations().find(x => x.animationName === 'trailerFall');
+        const t = a && a.currentTime != null ? a.currentTime : performance.now() - t0;
+        if (t >= IMPACT_MS || performance.now() - t0 > IMPACT_MS + 1500) fire(); else requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+      setTimeout(fire, IMPACT_MS + 2000); // safety net if frames are paused (e.g. background tab)
     };
-    if (img.complete && img.naturalWidth) start();
-    else {
-      img.addEventListener('load', start, { once: true });
-      img.addEventListener('error', finish, { once: true });
-      setTimeout(start, 2500); // slow connection: don't hold the opening frame forever
-    }
+    // Start once all three layers (background, shadow, trailer) are ready, so the trailer never drops onto a blank scene.
+    const ready = (el) => (el.complete && el.naturalWidth) ? Promise.resolve()
+      : new Promise((res, rej) => { el.addEventListener('load', res, { once: true }); el.addEventListener('error', rej, { once: true }); });
+    Promise.all(layers.map(ready)).then(start, finish);   // a layer failed to load: just show the landed scene
+    setTimeout(start, 2500);                              // slow connection: don't hold the opening state forever
 
     function dustBurst() {
       const ctx = canvas && canvas.getContext && canvas.getContext('2d');
@@ -360,8 +372,8 @@
       const ox = (W - dw) * (isNaN(pos[0]) ? .5 : pos[0]), oy = (H - dh) * (isNaN(pos[1]) ? .5 : pos[1]);
       const at = (u, v) => [ox + u * dw, oy + v * dh];
 
-      // Where the caravan meets the sand in the photo: main wheel, jockey wheel, and the ground under the body.
-      const sources = [[.57, .86, 1.0], [.36, .91, .55], [.46, .84, .7], [.66, .84, .6], [.76, .88, .35]];
+      // Where the trailer touches the sand in the photo: main wheel, jockey wheel, under the body, awning pole feet.
+      const sources = [[.57, .87, 1.0], [.36, .93, .55], [.46, .85, .7], [.66, .85, .6], [.76, .9, .35]];
       const unit = Math.max(.6, Math.min(1.6, dh / 800));      // particle size follows the photo's on-screen scale
       const count = W < 768 ? 90 : 170;
 
