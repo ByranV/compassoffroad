@@ -809,9 +809,12 @@ button, input, select, textarea { font: inherit; }
 .hero.intro.play .hero-scene { animation: cameraJolt .5s 1.3s both; }
 .hero.intro.play .hero-scene::after { animation: heroTint 4.2s ease-out both; }
 .hero.intro.play .hero-haze { animation: heroHaze 3.8s 1.25s ease-out both; }
-.hero.intro.play .container > :not(.hero-flag) { animation: heroText .9s var(--ease) both; }
+/* Animate the h1 itself, not its .hero-title wrapper: a transform on the wrapper would make it the flag's
+   containing block during the intro, so on phones the flag would sit by the heading and jump to the corner afterwards. */
+.hero.intro.play .container > :not(.hero-flag):not(.hero-title),
+.hero.intro.play .hero-title > h1 { animation: heroText .9s var(--ease) both; }
 .hero.intro.play .container > .eyebrow { animation-delay: .15s; }
-.hero.intro.play .container > .hero-title { animation-delay: .3s; }
+.hero.intro.play .hero-title > h1 { animation-delay: .3s; }
 .hero.intro.play .container > .lead { animation-delay: .5s; }
 .hero.intro.play .container > .btn-row { animation-delay: .7s; }
 .hero.intro.play .container > .hero-stats { animation-delay: .9s; }
@@ -850,13 +853,13 @@ button, input, select, textarea { font: inherit; }
 .hero.intro.done .hero-trailer, .hero.intro.done .hero-shadow, .hero.intro.done .hero-scene { animation: none; transform: none; opacity: 1; will-change: auto; }
 .hero.intro.done .hero-scene::after, .hero.intro.done .hero-haze { animation: none; opacity: 0; }
 .hero.intro.done .hero-dust { display: none; }
-.hero.intro.done .container > * { animation: none; opacity: 1; transform: none; }
+.hero.intro.done .container > *, .hero.intro.done .hero-title > h1 { animation: none; opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero.intro .hero-trailer, .hero.intro .hero-shadow, .hero.intro .hero-scene, .hero.intro .hero-scene::after,
-  .hero.intro .hero-haze, .hero.intro .container > * { animation: none !important; transform: none !important; }
+  .hero.intro .hero-haze, .hero.intro .container > *, .hero.intro .hero-title > h1 { animation: none !important; transform: none !important; }
   .hero.intro .hero-scene::after, .hero.intro .hero-haze { opacity: 0 !important; }
-  .hero.intro .hero-shadow, .hero.intro .container > * { opacity: 1 !important; }
+  .hero.intro .hero-shadow, .hero.intro .container > *, .hero.intro .hero-title > h1 { opacity: 1 !important; }
   .hero-dust { display: none; }
 }
 
