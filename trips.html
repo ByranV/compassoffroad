@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trips - Compass Off Road Trailers</title>
+  <meta name="description" content="Compass trips: camping weekends with Compass off road trailer owners.">
+  <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-32x32.jpg" sizes="32x32">
+  <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-192x192.jpg" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-180x180.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-banner" style="background-image:url('assets/uploads/2021/11/compass-off-road-trips.jpg');background-position:center" role="img" aria-label="Compass owners camping together"></div>
+
+    <section class="intro-band metal-bg">
+      <div class="container intro-grid" style="grid-template-columns: minmax(0, 420px) 1fr;">
+        <div class="title-card">
+          <h1>Compass trips</h1>
+          <p class="tagline">Experience the outdoor and explore the unknown.</p>
+          <div data-social="dark"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trip">
+      <div class="container grid">
+        <div class="reveal">
+          <h2>Kamp naweek 29 – 31 Oktober 2021</h2>
+          <p class="lead-line">Drie Berge net buite Brits Noordwes.</p>
+          <p>So kamp Compass eienaars saam vir ‘n naweek. Daar was 40 groot mense en 6 kinders.</p>
+          <p>Vrydag aand het ons ‘n lekker kuier en ken mekaar aand gehad, elke gesin het ‘n bordjie eetgoed gebring vir almal om te geniet waarna ons sou braai, maar toe kry ons heerlike reen en niemand het gekla nie, want die ander eetgoed was so baie dat daar nie plek sou wees vir braaivleis nie.</p>
+          <p>Saterdag oggend het almal “brunch” gemaak en idees uitgeruil wat dit vir hulle gemaklik maak om te kamp. Elke trailer is “custom build” binne en almal het sy geleentheid gehad om sy trailer se uitleg binne en die kombuis gedeelte te wys vir die wat wou kyk en sommer vertel hoekom hulle, hulle uitleg so verkies.</p>
+          <p>Party het gaan swem en ander gaan visvang en ander net gekuier.</p>
+          <p>Saterdag aand het elke persoon 2 keer ‘n beurt gekry om ‘n nommer te trek en ‘n prys te kry en so ook die kinders wat deur ons geborge geskenk was. Daar was pryse soos: kamp naweke deur Afsaal karvaan en boskamp, Kylue boskamp Dinokeng, Erasmus boskamp, Doornrivier 4×4, Koedoes rus bush camp, geskenk van Wimpy Rustenburg, Laudrie engineering geskenk, SPAR Lydenburg geskenk, SANLAM geskenk, Pick ‘n Pay Lichtenburg, Cape union mart, Magalies canvas, Burning bush vir braaihout en blits, Compass off road trailers en persoonlike hoedanigheid – Danny Vermeulen, Paul Zaayman en Hannes Grobler. Daarna het elkeen sy eie vleis gebring, party vroue het ‘n slaai en ander ‘n nagereg en ons het heerlik gebraai en gekuier tot laat. Sondag het almal weer “gebrunch”.</p>
+          <p>Dit was so lekker dat ‘n hele klom van ons sommer nog ‘n aand ekstra gebly het en net lekker gekuier het.</p>
+        </div>
+        <div class="reveal">
+          <p class="gallery-label">View our trip gallery</p>
+          <div class="trip-slider" id="tripSlider">
+            <div class="main">
+              <img src="" alt="Trip photo">
+              <button class="nav-btn prev" aria-label="Previous photo"><i class="material-icons">chevron_left</i></button>
+              <button class="nav-btn next" aria-label="Next photo"><i class="material-icons">chevron_right</i></button>
+              <span class="counter-label"></span>
+            </div>
+            <div class="strip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sponsors">
+      <div class="container">
+        <h2 class="section-title">Our sponsors for this trip</h2>
+        <div class="logos" id="sponsorLogos"></div>
+      </div>
+    </section>
+
+    <section class="prizes tracks">
+      <div class="container">
+        <h2 class="section-title">Trip prizes</h2>
+        <div class="grid" id="prizeGrid"></div>
+        <p class="next-trip">Details for our next trip will be posted soon…</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    document.getElementById('sponsorLogos').innerHTML = SPONSORS.map(s => `<img src="${s}" alt="Sponsor logo" loading="lazy">`).join('');
+    document.getElementById('prizeGrid').innerHTML = PRIZES.map(p => `
+      <div class="prize reveal">
+        <img src="${p.img}" alt="" loading="lazy">
+        <h3>Camping Weekend</h3>
+        <p>${p.text}</p>
+        ${p.by ? `<p class="by">– ${p.by}</p>` : ''}
+      </div>`).join('');
+
+    // Trip photo slider
+    (function () {
+      const root = document.getElementById('tripSlider');
+      const main = root.querySelector('.main img');
+      const label = root.querySelector('.counter-label');
+      const strip = root.querySelector('.strip');
+      strip.innerHTML = TRIP_PHOTOS.map((src, i) => `<img src="${src}" alt="Trip photo ${i + 1}" loading="lazy" data-i="${i}">`).join('');
+      const thumbs = [...strip.children];
+      let idx = 0;
+      const show = (i) => {
+        idx = (i + TRIP_PHOTOS.length) % TRIP_PHOTOS.length;
+        main.src = TRIP_PHOTOS[idx];
+        label.textContent = `${idx + 1} / ${TRIP_PHOTOS.length}`;
+        thumbs.forEach((t, j) => t.classList.toggle('active', j === idx));
+        const t = thumbs[idx];
+        strip.scrollLeft = t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2;
+      };
+      root.querySelector('.prev').onclick = (e) => { e.stopPropagation(); show(idx - 1); };
+      root.querySelector('.next').onclick = (e) => { e.stopPropagation(); show(idx + 1); };
+      strip.addEventListener('click', (e) => { if (e.target.dataset.i) show(+e.target.dataset.i); });
+      root.querySelector('.main').addEventListener('click', (e) => {
+        if (e.target.closest('.nav-btn')) return;
+        openLightbox(TRIP_PHOTOS, idx);
+      });
+      let sx = null;
+      root.querySelector('.main').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      root.querySelector('.main').addEventListener('touchend', (e) => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+        sx = null;
+      });
+      show(0);
+    })();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
