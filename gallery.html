@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e6">
   <title>Gallery - Compass Off Road Trailers</title>
-  <meta name="description" content="Photo and video gallery of Compass off road trailers.">
+  <meta name="description" content="Photo and video gallery of Compass off road trailers in the bush.">
   <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-32x32.jpg" sizes="32x32">
   <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-192x192.jpg" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-180x180.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -19,22 +20,40 @@
   <div id="site-header"></div>
 
   <main>
-    <section class="gallery-head metal-bg">
-      <div class="container panel">
-        <div>
-          <h1>Photo gallery</h1>
-          <a href="#video" class="btn btn-compass">view photos</a>
-        </div>
-        <div>
-          <h2>Video gallery</h2>
-          <p class="tagline">View our videos on Youtube</p>
-          <div class="social dark"><a id="ytLink" target="_blank" rel="noopener" aria-label="YouTube"></a></div>
+    <section class="page-hero" style="background-image:url('assets/uploads/2021/02/compass-off-road-4x4-trailer-photo-3.jpg')">
+      <div class="container on-dark">
+        <span class="eyebrow">Gallery</span>
+        <h1>Life on the trail</h1>
+        <p>Compass trailers at camp, on the road and in the workshop.</p>
+        <div class="btn-row">
+          <a href="#photos" class="btn-c btn-amber">View photos<i class="material-icons">arrow_downward</i></a>
+          <a href="#videos" class="btn-c btn-ghost-light">Watch videos</a>
         </div>
       </div>
     </section>
 
-    <section id="video">
-      <div class="photo-grid" id="photoGrid"></div>
+    <section class="section bg-paper" id="photos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Photo gallery</span>
+          <h2><span id="photoCount"></span> photos</h2>
+          <p>Tap any photo to open it full screen, then swipe to browse.</p>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="load-more"><button class="btn-c btn-outline" id="loadMore" type="button">Show more photos</button></div>
+      </div>
+    </section>
+
+    <section class="section bg-sand" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Video gallery</span>
+          <h2>Watch on YouTube</h2>
+          <p>More walkarounds and trip videos on our channel.</p>
+        </div>
+        <div class="yt-videos" data-videos="viHgVRJas1A,N46_2QKczFI,Xe3t86OHkNo,sSxqs8JhKBw,roXf6ChnvaA,yBpEveHEo3M,JnDVhodF9Ig"></div>
+        <div class="btn-row" style="margin-top:24px"><a id="ytLink" class="btn-c btn-veld" target="_blank" rel="noopener">Visit our YouTube channel<i class="material-icons">open_in_new</i></a></div>
+      </div>
     </section>
   </main>
 
@@ -43,13 +62,26 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="js/data.js"></script>
   <script>
-    document.getElementById('photoGrid').innerHTML = GALLERY_PHOTOS.map((p, i) =>
-      `<a href="${p.full}" data-lightbox="gallery" aria-label="Open photo ${i + 1}"><img src="${p.thumb}" alt="Compass off road trailer photo ${i + 1}" loading="lazy"></a>`).join('');
+    (function () {
+      const grid = document.getElementById('photoGrid');
+      const btn = document.getElementById('loadMore');
+      const PAGE = 21; // multiple of the 7-tile pattern
+      let shown = 0;
+      document.getElementById('photoCount').textContent = GALLERY_PHOTOS.length;
+      // All links exist up front (hidden past the page size) so the lightbox can browse every photo.
+      grid.innerHTML = GALLERY_PHOTOS.map((p, i) =>
+        `<a href="${p.full}" data-lightbox="gallery" aria-label="Open photo ${i + 1}" hidden><img src="${p.thumb}" alt="Compass off road trailer photo ${i + 1}" loading="lazy"></a>`).join('');
+      const links = [...grid.children];
+      const more = () => {
+        links.slice(shown, shown + PAGE).forEach(a => { a.hidden = false; });
+        shown += PAGE;
+        if (shown >= links.length) btn.parentElement.remove();
+      };
+      btn.addEventListener('click', more);
+      more();
+      document.getElementById('ytLink').href = SITE.social.youtube;
+    })();
   </script>
   <script src="js/main.js"></script>
-  <script>
-    const yt = document.getElementById('ytLink');
-    yt.href = SITE.social.youtube; yt.innerHTML = ICONS.youtube;
-  </script>
 </body>
 </html>

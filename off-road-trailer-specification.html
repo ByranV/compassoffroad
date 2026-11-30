@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e6">
   <title>Off Road Trailer Specifications - Compass Off Road Trailers</title>
   <meta name="description" content="Specifications, pricing and accessories for the Renoster, Gemsbok, Rooikat, Seekoei and Viking Valhalla off road trailers.">
   <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-32x32.jpg" sizes="32x32">
@@ -10,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-180x180.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -19,51 +20,61 @@
   <div id="site-header"></div>
 
   <main>
-    <div class="page-banner" style="background-image:url('assets/uploads/2021/01/compass_off_road_4x4_trailers_specifications.jpg')" role="img" aria-label="Compass trailers parked at a camp"></div>
-
-    <section class="intro-band metal-bg">
-      <div class="container intro-grid">
-        <div class="title-card">
-          <h1>Trailer specifications</h1>
-          <p class="tagline">Experience the outdoor and explore the unknown.</p>
-          <div data-social="dark"></div>
-        </div>
-        <div class="intro-text">
-          <p>Our trailers are build with quality steel and of weather resistant materials. They are customizable with a range of accessories and internal layout options.</p>
-          <a href="#renoster" class="btn btn-compass">view trailers</a>
-        </div>
-        <div class="setup-time">
-          <h3>Trailer setup time</h3>
-          <div class="counter" data-value="7" data-percent="70">
-            <svg viewBox="0 0 110 110"><circle class="track" cx="55" cy="55" r="52"/><circle class="bar" cx="55" cy="55" r="52"/></svg>
-            <div class="num">0</div>
-          </div>
-          <div class="unit">Minutes</div>
+    <section class="page-hero" style="background-image:url('assets/uploads/2021/01/compass_off_road_4x4_trailers_specifications.jpg')">
+      <div class="container on-dark">
+        <span class="eyebrow">Trailer specifications</span>
+        <h1>Built tough. Built to order.</h1>
+        <p>Our trailers are build with quality steel and of weather resistant materials. They are customizable with a range of accessories and internal layout options.</p>
+        <div class="btn-row">
+          <a href="#renoster" class="btn-c btn-amber">View trailers<i class="material-icons">arrow_downward</i></a>
+          <a href="#specs" class="btn-c btn-ghost-light">Build quality</a>
         </div>
       </div>
     </section>
 
+    <div class="trailer-tabs" role="navigation" aria-label="Jump to trailer">
+      <div class="container" id="trailerTabs"></div>
+    </div>
+
     <!-- Construction -->
-    <section class="spec-construction" id="specs">
-      <div class="container grid">
-        <div class="spec-block reveal" id="body">
-          <div class="head"><img src="assets/uploads/2022/08/body-construction.png" alt=""><h4>Body</h4></div>
-          <p>Main frame is manufactured with 1.6mm mild steel and all is powder coated.</p>
-          <p>All doors and panels are lazer-cut from powder coated aluminium and shaped to perfection.</p>
-          <p>90 Liter water tank, which is oven baked poxy. 350 Liter nosecone and a towbar, which is part of chassis.</p>
+    <section class="section bg-paper" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Common to every model</span>
+          <h2>Construction</h2>
+          <p>Ready to camp in about 7 minutes — on a chassis designed to take the corrugations.</p>
         </div>
-        <div class="spec-block reveal" id="chassis">
-          <div class="head"><img src="assets/uploads/2022/08/chassis.png" alt=""><h4>Chassis</h4></div>
-          <p>Build from rectangular tubing, 76mm x 38mm x 3mm. All parts are welded together with CO2 welding and then powder coated.</p>
-          <div class="finance-card">
-            <img src="assets/uploads/2021/02/FNI_Logo_n.jpg" alt="FNI Services">
-            <div><h5>Finance your trailer</h5><p>Compass Off-Road Trailers partnered up with FNI SERVICES to make your dream exploration a reality. Ask us for financing options when requesting a quote.</p></div>
+        <div class="build-grid">
+          <div class="card-c build-card reveal" id="body">
+            <div class="head"><img src="assets/uploads/2022/08/body-construction.png" alt=""><h3>Body</h3></div>
+            <ul>
+              <li>Main frame is manufactured with 1.6mm mild steel and all is powder coated.</li>
+              <li>All doors and panels are lazer-cut from powder coated aluminium and shaped to perfection.</li>
+              <li>90 Liter water tank, which is oven baked poxy. 350 Liter nosecone and a towbar, which is part of chassis.</li>
+            </ul>
+          </div>
+          <div class="card-c build-card reveal" id="chassis">
+            <div class="head"><img src="assets/uploads/2022/08/chassis.png" alt=""><h3>Chassis</h3></div>
+            <ul>
+              <li>Build from rectangular tubing, 76mm x 38mm x 3mm.</li>
+              <li>All parts are welded together with CO2 welding and then powder coated.</li>
+            </ul>
+          </div>
+          <div class="card-c build-card reveal" id="axle_wheels">
+            <div class="head"><img src="assets/uploads/2022/08/axle-and-wheel.png" alt=""><h3>Axle &amp; wheels</h3></div>
+            <ul>
+              <li>1.6 Ton solid beam brake axle with 7 spring blades and heavy-duty shock absorbers.</li>
+              <li>All trailers are equipped with 16” wheels and steel rims.</li>
+            </ul>
           </div>
         </div>
-        <div class="spec-block reveal" id="axle_wheels">
-          <div class="head"><img src="assets/uploads/2022/08/axle-and-wheel.png" alt=""><h4>Axle &amp; Wheels</h4></div>
-          <p>1.6 Ton solid beam brake axle with 7 spring blades and heavy-duty shock absorbers.</p>
-          <p>All trailers are equipped with 16” wheels and steel rims.</p>
+        <div class="card-c finance-strip reveal">
+          <img src="assets/uploads/2021/02/FNI_Logo_n.jpg" alt="FNI Services">
+          <div>
+            <h3>Finance your trailer</h3>
+            <p>Compass Off-Road Trailers partnered up with FNI SERVICES to make your dream exploration a reality. Ask us for financing options when requesting a quote.</p>
+          </div>
+          <a href="#quoteModal" class="btn-c btn-veld modal-trigger">Ask about finance</a>
         </div>
       </div>
     </section>
@@ -73,43 +84,49 @@
     <div id="trailerSections"></div>
 
     <!-- Standard accessories -->
-    <section class="accessories tracks" id="accessories">
+    <section class="section bg-sand" id="accessories">
       <div class="container">
-        <h2 class="section-title">Standard accessories included</h2>
-        <div class="grid" id="accGrid"></div>
+        <div class="section-head">
+          <span class="eyebrow">Standard accessories included</span>
+          <h2>Everything for camp</h2>
+          <p>Tap a photo to see it larger.</p>
+        </div>
+        <div class="acc-grid" id="accGrid"></div>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="section bg-paper" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Walkarounds</span>
+          <h2>More videos</h2>
+        </div>
+        <div class="yt-videos" data-videos="sSxqs8JhKBw,roXf6ChnvaA,yBpEveHEo3M,JnDVhodF9Ig"></div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="contact" id="contact">
-      <div class="container grid">
-        <div class="col">
-          <h2>Contact us</h2>
-          <div id="contact-form-slot"></div>
-        </div>
-        <div class="col" id="quote">
-          <h2>Request a quote</h2>
-          <a href="#quoteModal" class="btn btn-compass modal-trigger">request a quote</a>
-          <h2 style="margin-top:36px">Insurance</h2>
-          <a href="#insuranceModal" class="btn btn-compass modal-trigger">more info</a>
-          <p class="tagline" style="margin-top:40px">Experience the outdoor and explore the unknown.</p>
-          <div data-social="dark"></div>
-        </div>
-        <div class="col map">
-          <iframe id="mapFrame" title="Map: 72 Kerk Street, Rustenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- More videos -->
-    <section class="more-videos" id="more">
+    <section class="section bg-cream" id="contact">
       <div class="container">
-        <h2 class="section-title">More videos</h2>
-        <div class="grid">
-          <div class="vid"><iframe src="https://www.youtube.com/embed/sSxqs8JhKBw?rel=0" title="Compass trailer video 1" loading="lazy" allowfullscreen></iframe></div>
-          <div class="vid"><iframe src="https://www.youtube.com/embed/roXf6ChnvaA?rel=0" title="Compass trailer video 2" loading="lazy" allowfullscreen></iframe></div>
-          <div class="vid"><iframe src="https://www.youtube.com/embed/yBpEveHEo3M?rel=0" title="Compass trailer video 3" loading="lazy" allowfullscreen></iframe></div>
-          <div class="vid"><iframe src="https://www.youtube.com/embed/JnDVhodF9Ig?rel=0" title="Compass trailer video 4" loading="lazy" allowfullscreen></iframe></div>
+        <div class="contact-grid">
+          <div class="card-c contact-card">
+            <span class="eyebrow">Questions?</span>
+            <h3>Send us a message</h3>
+            <p class="sub">We usually reply within one working day.</p>
+            <div id="contact-form-slot"></div>
+          </div>
+          <div class="card-c contact-card contact-info-card">
+            <div>
+              <h3>Visit the workshop</h3>
+              <p class="sub">72 Kerk street, Rustenburg — behind Choppies Super market, entrance gate in Zendeling street.</p>
+              <div class="btn-row" style="margin-bottom:18px">
+                <a href="tel:0827865674" class="btn-c btn-veld btn-sm"><i class="material-icons">call</i>082 786 5674</a>
+                <a href="#insuranceModal" class="btn-c btn-outline btn-sm modal-trigger">Insurance info</a>
+              </div>
+            </div>
+            <div class="map-wrap"><iframe data-map title="Map: 72 Kerk Street, Rustenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          </div>
         </div>
       </div>
     </section>
@@ -120,71 +137,110 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="js/data.js"></script>
   <script>
-    // Render trailer sections before main.js initialises collapsibles & reveal
     const list = (items) => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    const table = (items) => `<div class="spec-table">${items.map(i => {
+      const [k, v] = i.includes(':') ? i.split(/:\s*/) : [i, '✓'];
+      return `<div><span>${k}</span><span>${v}</span></div>`;
+    }).join('')}</div>`;
+
+    document.getElementById('trailerTabs').innerHTML =
+      TRAILERS.map(t => `<a href="#${t.id}" data-tab="${t.id}">${t.name}</a>`).join('') +
+      '<a href="#accessories">Accessories</a><a href="#videos">Videos</a>';
+
     document.getElementById('trailerSections').innerHTML = TRAILERS.map(t => `
-      <section class="trailer-section tracks" id="${t.id}">
-        <div class="container layout">
-          <div class="trailer-info reveal">
-            <div class="top"><img class="trailer" src="${t.icon}" alt="${t.name} outline"><img class="animal" src="${t.animal}" alt=""></div>
-            <h2>${t.name}</h2>
-            ${t.lines.map(l => `<h4>${l}</h4>`).join('')}
+      <section class="trailer-section" id="${t.id}">
+        <div class="container trailer-layout">
+          <div class="trailer-gallery reveal">
+            <div class="gallery-c" data-gallery>
+              <div class="main" role="button" tabindex="0" aria-label="Enlarge ${t.name} photo">
+                <img src="${UP + t.photos[0]}" alt="${t.name} trailer">
+                <span class="zoom"><i class="material-icons">zoom_out_map</i></span>
+              </div>
+              ${t.photos.length > 1 ? `<div class="thumbs">${t.photos.map((p, i) =>
+                `<button type="button" class="${i ? '' : 'active'}" data-src="${UP + p}" aria-label="Show photo ${i + 1}"><img src="${UP + p}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+            </div>
+          </div>
+          <div class="trailer-summary reveal">
+            <div class="trailer-head">
+              <img class="animal" src="${t.animal}" alt="">
+              <h2>${t.name}</h2>
+              ${t.isNew ? '<span class="tag-new">New</span>' : ''}
+            </div>
+            <div class="tags">
+              <span class="chip-c"><i class="material-icons">bed</i>${t.lines[0]}</span>
+              <span class="chip-c"><i class="material-icons">meeting_room</i>${t.doors}</span>
+            </div>
             ${t.description ? `<p class="desc">${t.description}</p>` : ''}
-            <div class="price-tag">${t.price} <small>incl VAT</small></div>
+            <div class="price-box">
+              <div><div class="amt">${t.price}</div><small>incl VAT</small></div>
+              <a href="#quoteModal" class="btn-c btn-amber" data-quote="${t.id}">Request a quote</a>
+            </div>
             ${t.note ? `<p class="price-note">${t.note}</p>` : ''}
-            <a href="#quoteModal" class="btn btn-compass" data-quote="${t.id}">request a quote</a>
-          </div>
-          <div class="trailer-gallery reveal" data-gallery>
-            <div class="main"><img src="${UP + t.photos[0]}" alt="${t.name} trailer"></div>
-            ${t.photos.length > 1 ? `<div class="thumbs">${t.photos.map((p, i) => `<img src="${UP + p}" alt="${t.name} photo ${i + 1}" class="${i ? '' : 'active'}">`).join('')}</div>` : ''}
-          </div>
-          <div class="trailer-details reveal">
-            <ul class="collapsible spec-collapsible">
+            <ul class="collapsible spec-acc">
               <li class="active">
-                <div class="collapsible-header">Trailer specifications<i class="material-icons">expand_more</i></div>
-                <div class="collapsible-body">${t.specIntro ? `<p class="note">${t.specIntro}</p>` : ''}${list(t.specs)}</div>
+                <div class="collapsible-header"><span><i class="material-icons lead-ico">straighten</i>Trailer specifications</span><i class="material-icons chev">expand_more</i></div>
+                <div class="collapsible-body">${t.specIntro ? `<p class="note">${t.specIntro}</p>` : ''}${table(t.specs)}</div>
               </li>
               <li>
-                <div class="collapsible-header">Included accessories<i class="material-icons">expand_more</i></div>
+                <div class="collapsible-header"><span><i class="material-icons lead-ico">inventory_2</i>Included accessories</span><i class="material-icons chev">expand_more</i></div>
                 <div class="collapsible-body">${list(t.included)}</div>
               </li>
               <li>
-                <div class="collapsible-header">Optional accessories<i class="material-icons">expand_more</i></div>
+                <div class="collapsible-header"><span><i class="material-icons lead-ico">add_circle</i>Optional accessories</span><i class="material-icons chev">expand_more</i></div>
                 <div class="collapsible-body">
                   <p class="note">The optional accessories listed below can be added to your trailer as extra fitments. Select the accessories of your choice in the quote form and we'll include it in your quotation.</p>
                   ${list(OPTIONAL_ACCESSORIES)}
                 </div>
               </li>
             </ul>
-            <div class="trailer-links">
-              <a href="#financeModal" class="btn btn-compass btn-dark modal-trigger">Financing options through FNI Services Group</a>
-              <a href="#insuranceModal" class="btn btn-compass btn-dark modal-trigger">Insurance options through InsureAfrica</a>
+            <div class="partner-links">
+              <a href="#financeModal" class="modal-trigger"><i class="material-icons">payments</i>Finance via FNI Services</a>
+              <a href="#insuranceModal" class="modal-trigger"><i class="material-icons">shield</i>Insurance via InsureAfrica</a>
             </div>
           </div>
         </div>
       </section>`).join('');
 
     document.getElementById('accGrid').innerHTML = ACCESSORIES.map(a => `
-      <div class="acc-card reveal">
-        <img src="${UP + a.img}" alt="${a.title}" loading="lazy" data-lightbox="acc" data-src="${UP + a.img}">
-        <div class="body"><div class="label">standard accessory incl.</div><h3>${a.title}</h3><p>${a.text}</p></div>
+      <div class="card-c acc-card reveal">
+        <button type="button" data-lightbox="acc" data-src="${UP + a.img}" aria-label="Enlarge ${a.title}"><img src="${UP + a.img}" alt="${a.title}" loading="lazy"></button>
+        <div class="body"><div class="label">Standard · included</div><h3>${a.title}</h3><p>${a.text}</p></div>
       </div>`).join('');
 
     // Per-trailer photo switcher; main image opens the lightbox
     document.querySelectorAll('[data-gallery]').forEach(g => {
-      const main = g.querySelector('.main img');
-      const thumbs = [...g.querySelectorAll('.thumbs img')];
-      thumbs.forEach(th => th.addEventListener('click', () => {
-        main.src = th.src;
-        thumbs.forEach(x => x.classList.toggle('active', x === th));
-      }));
-      g.querySelector('.main').addEventListener('click', () => {
-        const srcs = thumbs.length ? thumbs.map(x => x.src) : [main.src];
-        openLightbox(srcs, Math.max(0, srcs.indexOf(main.src)));
-      });
+      const mainBox = g.querySelector('.main');
+      const main = mainBox.querySelector('img');
+      const thumbs = [...g.querySelectorAll('.thumbs button')];
+      const srcs = thumbs.length ? thumbs.map(b => b.dataset.src) : [main.src];
+      let idx = 0;
+      const show = (i) => {
+        idx = (i + srcs.length) % srcs.length;
+        main.src = srcs[idx];
+        thumbs.forEach((b, j) => b.classList.toggle('active', j === idx));
+      };
+      thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+      const open = () => openLightbox(srcs, idx);
+      mainBox.addEventListener('click', open);
+      mainBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      if (srcs.length > 1) onSwipeLater(mainBox, (d) => show(idx + d));
+    });
+    function onSwipeLater(el, fn) { document.addEventListener('DOMContentLoaded', () => window.onSwipe(el, fn)); }
+
+    // Highlight the tab for the trailer in view
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = [...document.querySelectorAll('#trailerTabs a')];
+      const io = new IntersectionObserver((es) => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        tabs.forEach(a => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+        });
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('.trailer-section, #accessories, #videos').forEach(s => io.observe(s));
     });
   </script>
   <script src="js/main.js"></script>
-  <script>document.getElementById('mapFrame').src = SITE.mapEmbed;</script>
 </body>
 </html>

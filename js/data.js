@@ -142,3 +142,24 @@ const PRIZES = [
 
 /* Menu order: newest model first */
 const MENU_TRAILERS = [TRAILERS[4], ...TRAILERS.slice(0, 4)];
+
+/* Card cover photos (home page trailer cards) */
+const COVERS = {
+  'renoster': '2021/02/compass_off_road_trailer_image2.png',
+  'gemsbok': '2022/08/Trailer-left-right-door.png',
+  'rooikat': '2022/08/compass_off_road_trailers_rooikat-2.jpg',
+  'seekoei': '2021/02/compass-off-road-4x4-trailer-photo-features-16.jpg',
+  'viking-valhalla': '2025/05/off_Road_Trailer_valhalla_viking.png'
+};
+TRAILERS.forEach(t => { t.cover = UP + COVERS[t.id]; t.doors = t.lines[1]; });
+
+/* YouTube videos. short: true = vertical YouTube Short (shown in a 9:16 frame, not 16:9). */
+const VIDEOS = {
+  viHgVRJas1A: { title: 'Compass off Road 4x4 Trailers - River Crossing', short: false },
+  N46_2QKczFI: { title: 'Off-Road 4x4 trailer - Drone footage', short: false },
+  Xe3t86OHkNo: { title: 'Compass off Road 4x4 Trailers - River Crossing', short: false },
+  sSxqs8JhKBw: { title: 'Off-Road Trailer', short: true },
+  roXf6ChnvaA: { title: 'Off-Road Trailer', short: true },
+  yBpEveHEo3M: { title: 'Off-Road Trailer', short: true },
+  JnDVhodF9Ig: { title: 'Off-Road Trailer', short: true }
+};

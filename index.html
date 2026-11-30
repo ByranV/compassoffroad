@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e6">
   <title>4x4 Off-Road Trailers - Compass Off Road Trailers</title>
-  <meta name="description" content="Tried & tested custom off road trailers. Comfortable, durable and practical 4x4 trailers built in Rustenburg.">
+  <meta name="description" content="Tried & tested custom off road trailers. Comfortable, durable and practical 4x4 trailers built to order in Rustenburg since 2008.">
   <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-32x32.jpg" sizes="32x32">
   <link rel="icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-192x192.jpg" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/uploads/2021/01/cropped-compass-off_road_trailers-180x180.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -20,115 +21,177 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
-      <div class="hero-media">
-        <video autoplay muted loop playsinline poster="assets/uploads/2021/02/compass-off-road-4x4-trailer-photo-1.jpg">
-          <source src="assets/uploads/2022/08/compass_off_road_trailers_header_800h_s.mp4" type="video/mp4">
-        </video>
+    <section class="hero intro" id="hero">
+      <!-- Intro animation (plays once, then stays still): the camera drops onto the caravan, lands with a bump,
+           dust kicks up and settles. Image motion is CSS (.hero-scene); the dust is drawn on .hero-dust by main.js. -->
+      <div class="hero-scene" aria-hidden="true">
+        <img class="hero-img" src="assets/uploads/2022/08/compass_off_road_trailers_header_final.jpg" alt="" fetchpriority="high" decoding="async">
       </div>
-      <div class="hero-panel metal-bg">
-        <h1>Tried &amp; Tested</h1>
-        <h2>Custom off road trailers</h2>
-        <div class="sub">Comfortable | Durable | Practical</div>
-        <div data-social="light"></div>
-        <a href="#about" class="btn btn-compass">explore</a>
+      <div class="hero-haze" aria-hidden="true"></div>
+      <canvas class="hero-dust" aria-hidden="true"></canvas>
+      <!-- Waving South African flag, top right. main.js slices .flag-cloth into strips that ripple;
+           without JS the whole flag still shows (static) from the background image. -->
+      <figure class="hero-flag" role="img" aria-label="South African flag. Proudly South African.">
+        <div class="flag-mount">
+          <span class="flag-pole" aria-hidden="true"></span>
+          <div class="flag-cloth" aria-hidden="true"></div>
+        </div>
+        <figcaption>Proudly South African</figcaption>
+      </figure>
+      <div class="container on-dark">
+        <span class="eyebrow">Tried &amp; tested since 2008</span>
+        <h1>Custom off road <em>trailers</em></h1>
+        <p class="lead">Comfortable, durable and practical 4x4 trailers — proudly built to order in Rustenburg and proven across Botswana, Namibia and Mozambique.</p>
+        <div class="btn-row">
+          <a href="#trailers" class="btn-c btn-amber">Explore trailers<i class="material-icons">arrow_forward</i></a>
+          <a href="#quoteModal" class="btn-c btn-ghost-light modal-trigger">Get a quote</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2008</strong><span>Building since</span></div>
+          <div><strong>7 min</strong><span>Camp setup time</span></div>
+          <div><strong>5 models</strong><span>2 to 4 sleepers</span></div>
+          <div><strong>2 yrs</strong><span>Insurance option</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trailer range -->
+    <section class="section bg-cream tracks" id="trailers">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our range</span>
+          <h2>Find your trailer</h2>
+          <p>Every Compass trailer shares the same tough chassis, 270° awning and full camp kitchen. Pick the layout that fits your family.</p>
+        </div>
+        <div class="trailer-rail" id="trailerCards"></div>
+        <p class="rail-hint"><i class="material-icons">swipe</i>Swipe to see all models</p>
       </div>
     </section>
 
     <!-- About -->
-    <section class="about" id="about">
-      <div class="container intro-grid">
-        <div class="title-card reveal">
-          <h2>About Us</h2>
-          <p class="tagline">Experience the outdoor and explore the unknown.</p>
-          <div data-social="dark"></div>
-        </div>
-        <div class="intro-text reveal">
-          <p>Compass off road trailers was founded in 2008 and in 2018 Duan Myburgh joined the team. In January 2022 Duan Myburgh took full ownership of Compass Off Road Trailers. Compass Off Road Trailers is the sole manufacturer of the Renoster, Gemsbok, Rooikat and Seekoei. We have been traveling the continent for many years and have been manufacturing off road trailers ever since. The trailers have been tested throughout Botswana, Namibia and Mozambique and have been improved up to the standard it is now.</p>
-        </div>
-        <div class="setup-time reveal">
-          <h3>Trailer setup time</h3>
-          <div class="counter" data-value="7" data-percent="70">
-            <svg viewBox="0 0 110 110"><circle class="track" cx="55" cy="55" r="52"/><circle class="bar" cx="55" cy="55" r="52"/></svg>
-            <div class="num">0</div>
+    <section class="section bg-paper" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <img src="assets/uploads/2021/02/compass-off-road-4x4-trailer-photo-2.jpg" alt="Compass trailers set up at a bush camp" loading="lazy">
+          <div class="about-badge">
+            <div class="counter" data-value="7" data-percent="70">
+              <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="bar" cx="50" cy="50" r="46"/></svg>
+              <div class="num">0</div>
+            </div>
+            <div><strong>Minutes to set up</strong><span>Unhitch, pop up, braai.</span></div>
           </div>
-          <div class="unit">Minutes</div>
+        </div>
+        <div class="about-text reveal">
+          <span class="eyebrow">About us</span>
+          <h2>Experience the outdoors. Explore the unknown.</h2>
+          <p>Compass off road trailers was founded in 2008 and in 2018 Duan Myburgh joined the team. In January 2022 Duan Myburgh took full ownership of Compass Off Road Trailers. Compass Off Road Trailers is the sole manufacturer of the Renoster, Gemsbok, Rooikat and Seekoei.</p>
+          <p>We have been traveling the continent for many years and have been manufacturing off road trailers ever since. The trailers have been tested throughout Botswana, Namibia and Mozambique and have been improved up to the standard it is now.</p>
+          <ul class="checklist">
+            <li><i class="material-icons">check_circle</i>Built only on order — customised to you</li>
+            <li><i class="material-icons">check_circle</i>Powder-coated steel chassis &amp; aluminium body</li>
+            <li><i class="material-icons">check_circle</i>Excellent after-sales service from fellow campers</li>
+          </ul>
+          <div class="btn-row">
+            <a href="off-road-trailer-specification.html" class="btn-c btn-veld">View specifications</a>
+            <div data-social="dark"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Video banner -->
-    <section class="video-band short" aria-label="Compass trailers video">
-      <iframe src="https://www.youtube.com/embed/viHgVRJas1A?playlist=viHgVRJas1A&loop=1&autoplay=1&mute=1&controls=0&playsinline=1&rel=0" title="Compass Off Road trailers on the road" allow="autoplay; encrypted-media" loading="lazy"></iframe>
-    </section>
-
-    <!-- Trailer range -->
-    <section class="trailer-cards tracks" id="trailers">
-      <div class="container grid" id="trailerCards"></div>
-    </section>
-
-    <!-- Feature icons -->
-    <section class="features" id="specs">
-      <div class="container grid">
-        <div class="feature reveal"><img src="assets/uploads/2022/08/chassis.png" alt=""><h3>Chassis</h3><p>Designed to withstand time</p><a class="btn btn-compass" href="off-road-trailer-specification.html#specs">view specs</a></div>
-        <div class="feature reveal"><img src="assets/uploads/2022/08/axle-and-wheel.png" alt=""><h3>Axle &amp; wheels</h3><p>Designed for any terrain</p><a class="btn btn-compass" href="off-road-trailer-specification.html#specs">view specs</a></div>
-        <div class="feature reveal"><img src="assets/uploads/2022/08/body-construction.png" alt=""><h3>Body construction</h3><p>Designed for durability</p><a class="btn btn-compass" href="off-road-trailer-specification.html#specs">view specs</a></div>
-        <div class="feature reveal"><img src="assets/uploads/2022/08/accessories.png" alt=""><h3>Accessories</h3><p>Designed for exploration</p><a class="btn btn-compass" href="off-road-trailer-specification.html#accessories">view options</a></div>
-        <div class="feature reveal"><img src="assets/uploads/2022/08/revamp.png" alt=""><h3>Internal layout</h3><p>Designed for comfort</p><a class="btn btn-compass" href="off-road-trailer-specification.html#accessories">view options</a></div>
+    <!-- Built for the bush -->
+    <section class="section bg-sand" id="specs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Built for the bush</span>
+          <h2>Engineered to last</h2>
+        </div>
+        <div class="features-grid">
+          <a class="feature reveal" href="off-road-trailer-specification.html#specs"><img src="assets/uploads/2022/08/chassis.png" alt=""><h3>Chassis</h3><p>Designed to withstand time</p><span class="more">View specs<i class="material-icons">chevron_right</i></span></a>
+          <a class="feature reveal" href="off-road-trailer-specification.html#specs"><img src="assets/uploads/2022/08/axle-and-wheel.png" alt=""><h3>Axle &amp; wheels</h3><p>Designed for any terrain</p><span class="more">View specs<i class="material-icons">chevron_right</i></span></a>
+          <a class="feature reveal" href="off-road-trailer-specification.html#specs"><img src="assets/uploads/2022/08/body-construction.png" alt=""><h3>Body</h3><p>Designed for durability</p><span class="more">View specs<i class="material-icons">chevron_right</i></span></a>
+          <a class="feature reveal" href="off-road-trailer-specification.html#accessories"><img src="assets/uploads/2022/08/accessories.png" alt=""><h3>Accessories</h3><p>Designed for exploration</p><span class="more">View options<i class="material-icons">chevron_right</i></span></a>
+          <a class="feature reveal" href="off-road-trailer-specification.html#accessories"><img src="assets/uploads/2022/08/revamp.png" alt=""><h3>Internal layout</h3><p>Designed for comfort</p><span class="more">View options<i class="material-icons">chevron_right</i></span></a>
+        </div>
       </div>
     </section>
 
-    <!-- Video -->
-    <section class="video-band tall" aria-label="Compass trailer walkaround video">
-      <iframe src="https://www.youtube.com/embed/N46_2QKczFI?playlist=N46_2QKczFI&loop=1&autoplay=1&mute=1&controls=0&playsinline=1&rel=0" title="Compass Off Road trailer walkaround" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+    <!-- Videos -->
+    <section class="section bg-paper">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">See it in action</span>
+          <h2>On the road &amp; at camp</h2>
+        </div>
+        <div class="yt-videos" data-videos="viHgVRJas1A,N46_2QKczFI"></div>
+      </div>
     </section>
 
-    <!-- Quality / Advice / Insurance -->
-    <section class="pillars">
-      <div class="container grid">
-        <div class="reveal">
-          <h2>Quality</h2>
-          <p>Our trailers are not only tuff, durable and of high quality, but also extremely practical and performs above expectations. We pride ourselves on exceptional quality, the highest levels of craftsmanship and customer satisfaction. Our off-road trailers' interior can be customized as per customer request. We only build on order, which guarantee exceptional craftsmanship, attention to detail and high quality end products.</p>
+    <!-- Why Compass -->
+    <section class="section bg-coffee">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Compass</span>
+          <h2>Part of the Compass family</h2>
         </div>
-        <div class="reveal">
-          <h2>Advice &amp; Service</h2>
-          <p>We are experienced campers and like to share our expert advice and knowledge with our Compass off road trailer families. Once a family member you are guaranteed on excellent after sales service. We constantly develop new trailer accesories available for all our trailer models.</p>
-          <a href="off-road-trailer-specification.html" class="btn btn-compass">trailer specifications</a>
-        </div>
-        <div class="reveal">
-          <h2>Insurance</h2>
-          <p>We understand that your trailer is part of your family and losing him or her due to unforseen circumstances or breakdowns can be gut-wrenching. We have partnered up with InsureAfrica Underwriting Managers (Pty) Ltd to make insurance for your Compass off-road trailer easy and affordable.</p>
-          <a href="#insuranceModal" class="btn btn-compass modal-trigger">more info</a>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <div class="ico"><i class="material-icons">verified</i></div>
+            <h3>Quality</h3>
+            <p>Our trailers are not only tuff, durable and of high quality, but also extremely practical and performs above expectations. We pride ourselves on exceptional quality, the highest levels of craftsmanship and customer satisfaction. Our off-road trailers' interior can be customized as per customer request. We only build on order, which guarantee exceptional craftsmanship, attention to detail and high quality end products.</p>
+          </div>
+          <div class="pillar reveal">
+            <div class="ico"><i class="material-icons">support_agent</i></div>
+            <h3>Advice &amp; service</h3>
+            <p>We are experienced campers and like to share our expert advice and knowledge with our Compass off road trailer families. Once a family member you are guaranteed on excellent after sales service. We constantly develop new trailer accesories available for all our trailer models.</p>
+            <a href="off-road-trailer-specification.html" class="btn-c btn-ghost-light btn-sm">Trailer specifications</a>
+          </div>
+          <div class="pillar reveal">
+            <div class="ico"><i class="material-icons">shield</i></div>
+            <h3>Insurance</h3>
+            <p>We understand that your trailer is part of your family and losing him or her due to unforseen circumstances or breakdowns can be gut-wrenching. We have partnered up with InsureAfrica Underwriting Managers (Pty) Ltd to make insurance for your Compass off-road trailer easy and affordable.</p>
+            <a href="#insuranceModal" class="btn-c btn-ghost-light btn-sm modal-trigger">More info</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Vision -->
     <section class="vision">
-      <div class="img" role="img" aria-label="Bakkie towing a Compass off road trailer"></div>
-      <div class="text reveal">
-        <h2>Our vision</h2>
-        <p>is customer satisfaction. We build high grade off-road trailers, which are comfortable, practical &amp; durable at competitive prices.</p>
+      <div class="container on-dark reveal">
+        <span class="eyebrow">Our vision</span>
+        <h2>Is <span>customer satisfaction.</span></h2>
+        <p>We build high grade off-road trailers, which are comfortable, practical &amp; durable at competitive prices.</p>
+        <div class="btn-row" style="margin-top:22px"><a href="#quoteModal" class="btn-c btn-amber modal-trigger">Start your build</a></div>
       </div>
     </section>
 
-    <!-- Contact / Quote / Map -->
-    <section class="contact" id="contact">
-      <div class="container grid">
-        <div class="col">
-          <h2>Contact us</h2>
-          <div id="contact-form-slot"></div>
+    <!-- Contact -->
+    <section class="section bg-cream" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Kom kuier — visit us</h2>
+          <p>Questions about a trailer or want to see one in person? Send us a message or pop in at the workshop in Rustenburg.</p>
         </div>
-        <div class="col" id="quote">
-          <h2>Request a quote</h2>
-          <a href="#quoteModal" class="btn btn-compass modal-trigger">request a quote</a>
-          <h2 style="margin-top:36px">Insurance</h2>
-          <a href="#insuranceModal" class="btn btn-compass modal-trigger">more info</a>
-          <p class="tagline" style="margin-top:40px">Experience the outdoor and explore the unknown.</p>
-          <div data-social="dark"></div>
-        </div>
-        <div class="col map" id="map">
-          <iframe id="mapFrame" title="Map: 72 Kerk Street, Rustenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="contact-grid">
+          <div class="card-c contact-card reveal">
+            <h3>Send a message</h3>
+            <p class="sub">We usually reply within one working day.</p>
+            <div id="contact-form-slot"></div>
+          </div>
+          <div class="card-c contact-card contact-info-card reveal" id="map">
+            <div>
+              <h3>Find us</h3>
+              <ul class="info-list">
+                <li><span class="ico"><i class="material-icons">place</i></span><div><small>Workshop</small><span>72 Kerk street, Rustenburg 0299</span><br><small style="text-transform:none;letter-spacing:0;font-weight:400">Behind Choppies Super market — entrance gate in Zendeling street</small></div></li>
+                <li><span class="ico"><i class="material-icons">call</i></span><div><small>Duan Myburgh</small><a href="tel:0827865674">082 786 5674</a></div></li>
+                <li><span class="ico"><i class="material-icons">call</i></span><div><small>Naudine Myburgh</small><a href="tel:0714224259">071 422 4259</a></div></li>
+                <li><span class="ico"><i class="material-icons">mail</i></span><div><small>Email</small><a href="mailto:info@compassoffroad.co.za">info@compassoffroad.co.za</a></div></li>
+              </ul>
+            </div>
+            <div class="map-wrap"><iframe data-map title="Map: 72 Kerk Street, Rustenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          </div>
         </div>
       </div>
     </section>
@@ -138,18 +201,28 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
   <script>
-    document.getElementById('mapFrame').src = SITE.mapEmbed;
     document.getElementById('trailerCards').innerHTML = TRAILERS.map(t => `
-      <article class="t-card reveal">
-        <div class="imgs"><img class="trailer" src="${t.icon}" alt="${t.name} trailer outline"><img class="animal" src="${t.animal}" alt=""></div>
-        ${t.isNew ? '<div class="new-badge">New</div>' : ''}
-        <h3>${t.name}</h3>
-        ${t.lines.map(l => `<h4>${l}</h4>`).join('')}
-        <div class="spacer"></div>
-        <a class="btn btn-compass" href="off-road-trailer-specification.html#${t.id}">explore</a>
+      <article class="card-c t-card">
+        <a class="media" href="off-road-trailer-specification.html#${t.id}" aria-label="${t.name} details">
+          <img class="photo ${t.cover.endsWith('.png') ? 'contain' : ''}" src="${t.cover}" alt="${t.name} off road trailer" loading="lazy">
+          ${t.isNew ? '<span class="tag-new">New</span>' : ''}
+          <img class="animal" src="${t.animal}" alt="">
+        </a>
+        <div class="body">
+          <h3>${t.name}</h3>
+          <div class="tags">
+            <span class="chip-c"><i class="material-icons">bed</i>${t.lines[0]}</span>
+            <span class="chip-c"><i class="material-icons">meeting_room</i>${t.doors}</span>
+          </div>
+          <div class="price">From <strong>${t.price}</strong> incl VAT</div>
+          <div class="actions">
+            <a class="btn-c btn-outline btn-sm" href="off-road-trailer-specification.html#${t.id}">Details</a>
+            <a class="btn-c btn-veld btn-sm" href="#quoteModal" data-quote="${t.id}">Quote</a>
+          </div>
+        </div>
       </article>`).join('');
   </script>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -32,3 +32,15 @@ npx serve .
 ```
 
 External resources loaded from CDNs: Materialize 1.0.0, Google Fonts, Material Icons, YouTube and Google Maps embeds.
+
+## Device & browser support
+Designed mobile-first and tested at 16 device sizes (iPhone SE through iPhone Pro Max in portrait and landscape,
+iPad mini/Air/Pro in both orientations, laptop, desktop, Full HD and QHD screens).
+
+- **Phones:** sticky bottom bar (Call · WhatsApp · Get a quote), swipeable trailer cards and photos, full-screen quote form,
+  16px form text so iOS doesn't zoom, notch/home-bar safe areas respected.
+- **iPad:** two-column layouts; on touch screens the Trailers menu opens on the first tap (no hover needed).
+- **Desktop:** full navigation with dropdown, three to five column grids, floating WhatsApp button.
+- **Browsers:** current Safari (iOS/iPadOS/macOS), Chrome, Edge, Firefox and Samsung Internet. Older iOS 14 Safari gets
+  layout fallbacks (aspect-ratio and flex-gap).
+- Hover effects only run on devices with a mouse; the home intro animation is skipped when Reduce Motion is on.

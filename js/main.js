@@ -1,4 +1,4 @@
-/* Compass Off Road Trailers — shared layout + behaviour */
+/* Compass Off Road Trailers — shared layout + behaviour (v2) */
 (function () {
   'use strict';
 
@@ -10,7 +10,7 @@
   };
   window.ICONS = ICONS;
 
-  const socialHTML = (cls) => `
+  const socialHTML = (cls = '') => `
     <div class="social ${cls}">
       <a href="${SITE.social.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ICONS.facebook}</a>
       <a href="${SITE.social.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${ICONS.youtube}</a>
@@ -22,144 +22,147 @@
     `<option value="" disabled selected>${placeholder}</option>` +
     TRAILERS.map(t => `<option value="${t.option}" data-id="${t.id}">${t.option}</option>`).join('');
 
-  const checks = (name, list) => list.map(x =>
-    `<label><input type="checkbox" class="filled-in" name="${name}" value="${x}"><span>${x}</span></label>`).join('');
+  const chipChecks = (name, list) => `<div class="chip-check">${list.map(x =>
+    `<label><input type="checkbox" name="${name}" value="${x}"><span>${x}</span></label>`).join('')}</div>`;
 
-  /* ---------- Header ---------- */
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const isActive = (p) => page === p ? 'active' : '';
   const specLink = 'off-road-trailer-specification.html';
+  const act = (p) => (page === p ? 'active' : '');
+  const waLink = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi Compass Off Road, I have a question about your trailers.')}`;
 
+  /* ---------- Header + side nav ---------- */
   const header = `
-  <div class="top-bar hide-on-small-only">
-    <div class="container">
-      <a href="${SITE.phoneHref}"><i class="material-icons">phone</i>${SITE.phone}</a>
-      <a href="mailto:${SITE.email}"><i class="material-icons">email</i>${SITE.email}</a>
-      <a href="${SITE.social.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ICONS.facebook}</a>
-    </div>
-  </div>
   <header class="site-header" id="siteHeader">
-    <nav>
-      <div class="container nav-wrapper">
-        <a href="index.html" class="brand-logo"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road Trailers"></a>
-        <ul class="main-menu">
-          <li><a class="dropdown-trigger ${isActive(specLink)}" href="${specLink}" data-target="trailersDrop">Trailers<i class="material-icons">arrow_drop_down</i></a></li>
-          <li><a href="${specLink}#specs">Trailer Specs</a></li>
-          <li><a href="gallery.html" class="${isActive('gallery.html')}">Gallery</a></li>
-          <li><a href="index.html#contact">Contact us</a></li>
-          <li><a href="trips.html" class="${isActive('trips.html')}">Trips</a></li>
-          <li><a href="index.html#map">Location</a></li>
-          <li><a href="#quoteModal" class="btn-quote modal-trigger">Request Quote</a></li>
-        </ul>
-        <a href="#" data-target="mobileNav" class="sidenav-trigger" aria-label="Open menu"><i class="material-icons">menu</i></a>
+    <div class="container bar">
+      <a href="index.html" class="logo" aria-label="Compass Off Road home"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road Trailers" width="160" height="48"></a>
+      <ul class="main-menu" aria-label="Main">
+        <li class="has-sub">
+          <a href="${specLink}" class="${act(specLink)}" aria-haspopup="true">Trailers<i class="material-icons">expand_more</i></a>
+          <ul class="submenu">
+            ${MENU_TRAILERS.map(t => `<li><a href="${specLink}#${t.id}">${t.name}<span>${t.sleepers} sleeper · ${t.price}</span></a></li>`).join('')}
+          </ul>
+        </li>
+        <li><a href="${specLink}#specs">Specs</a></li>
+        <li><a href="gallery.html" class="${act('gallery.html')}">Gallery</a></li>
+        <li><a href="trips.html" class="${act('trips.html')}">Trips</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="header-actions">
+        <a class="header-call" href="${SITE.phoneHref}"><i class="material-icons">call</i>${SITE.phone}</a>
+        <a href="#quoteModal" class="btn-c btn-amber btn-sm header-quote modal-trigger">Get a quote</a>
+        <button class="menu-btn sidenav-trigger" data-target="mobileNav" aria-label="Open menu"><i class="material-icons">menu</i></button>
       </div>
-    </nav>
-    <ul id="trailersDrop" class="dropdown-content">
-      ${MENU_TRAILERS.map(t => `<li><a href="${specLink}#${t.id}">${t.name.toUpperCase()} (${t.sleepers} Sleeper)</a></li>`).join('')}
-    </ul>
+    </div>
   </header>
   <ul class="sidenav" id="mobileNav">
-    <li class="sidenav-logo"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road"></li>
-    <li><a href="index.html"><i class="material-icons">home</i>Home</a></li>
-    <li><a href="${specLink}"><i class="material-icons">rv_hookup</i>Trailers</a></li>
-    ${MENU_TRAILERS.map(t => `<li><a class="sub sidenav-close" href="${specLink}#${t.id}">${t.name}</a></li>`).join('')}
-    <li><a class="sidenav-close" href="${specLink}#specs"><i class="material-icons">build</i>Trailer Specs</a></li>
-    <li><a href="gallery.html"><i class="material-icons">photo_library</i>Gallery</a></li>
-    <li><a class="sidenav-close" href="index.html#contact"><i class="material-icons">mail</i>Contact us</a></li>
-    <li><a href="trips.html"><i class="material-icons">landscape</i>Trips</a></li>
-    <li><a class="sidenav-close" href="index.html#map"><i class="material-icons">place</i>Location</a></li>
-    <li><div class="divider"></div></li>
-    <li><a href="${SITE.phoneHref}"><i class="material-icons">phone</i>${SITE.phone}</a></li>
-    <li><a href="#quoteModal" class="btn btn-compass btn-yellow btn-quote-side modal-trigger sidenav-close">Request Quote</a></li>
+    <li class="sn-head"><img src="${UP}2022/08/Compass-Off-Road_logo_v2.png" alt="Compass Off Road"><button class="sidenav-close" aria-label="Close menu"><i class="material-icons">close</i></button></li>
+    <li><a href="index.html" class="sidenav-close"><i class="material-icons">home</i>Home</a></li>
+    <li class="sn-label">Our trailers</li>
+    <li><ul class="sn-trailers">${MENU_TRAILERS.map(t => `<li><a class="sidenav-close" href="${specLink}#${t.id}">${t.name}<small>${t.sleepers} sleeper · ${t.doors}</small></a></li>`).join('')}
+      <li><a class="sidenav-close" href="${specLink}#specs">Compare<small>Build &amp; specs</small></a></li></ul></li>
+    <li class="sn-label">Explore</li>
+    <li><a href="gallery.html" class="sidenav-close"><i class="material-icons">photo_library</i>Gallery</a></li>
+    <li><a href="trips.html" class="sidenav-close"><i class="material-icons">cabin</i>Trips</a></li>
+    <li><a href="index.html#contact" class="sidenav-close"><i class="material-icons">place</i>Contact &amp; location</a></li>
+    <li class="sn-cta">
+      <a href="#quoteModal" class="btn-c btn-amber btn-block modal-trigger sidenav-close">Get a quote</a>
+      <a href="${SITE.phoneHref}" class="btn-c btn-outline btn-block"><i class="material-icons">call</i>Call ${SITE.contacts[1].phone}</a>
+    </li>
   </ul>`;
 
   /* ---------- Footer ---------- */
+  const year = new Date().getFullYear();
   const footer = `
   <footer class="site-footer">
-    <div class="container grid">
-      <div class="col">
-        <h6>Address:</h6>
-        <p>${SITE.address}</p>
-        <h6>Contact:</h6>
-        <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>
-          ${SITE.contacts.map(c => `${c.name}: <a href="tel:${c.phone.replace(/\s/g, '')}">${c.phone}</a>`).join('<br>')}</p>
-        <p><a href="#insuranceModal" class="modal-trigger">Terms &amp; Conditions Apply</a></p>
-      </div>
-      <div class="col pages">
-        <h6>Pages</h6>
-        <a href="index.html">Home</a>
-        <a href="${specLink}">Trailer Specifications</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="${specLink}#renoster">Pricing</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="#quoteModal" class="modal-trigger">Request Quote</a>
-        <a href="index.html#map">Location</a>
-      </div>
-      <div class="brand">
-        <img src="${UP}2022/08/Compass-Off-Road_full_logo_v2.png" alt="Compass Off Road">
-        <div class="col">
-          <p>Compass Off Road | Copyright, ${new Date().getFullYear()} ©</p>
-          ${socialHTML('light')}
+    <div class="container">
+      <div class="grid">
+        <div class="brand">
+          <img src="${UP}2022/08/Compass-Off-Road_full_logo_v2.png" alt="Compass Off Road" width="96" height="96" loading="lazy">
+          <p>Tried &amp; tested custom off road trailers, built to order in Rustenburg since 2008.</p>
+          ${socialHTML()}
         </div>
+        <div>
+          <h6>Visit &amp; contact</h6>
+          <p>${SITE.address}</p>
+          <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>
+          ${SITE.contacts.map(c => `${c.name}: <a href="tel:${c.phone.replace(/\s/g, '')}">${c.phone}</a>`).join('<br>')}</p>
+        </div>
+        <div>
+          <h6>Explore</h6>
+          <div class="links" role="navigation" aria-label="Footer">
+            <a href="index.html">Home</a>
+            <a href="${specLink}">Trailers</a>
+            <a href="${specLink}#specs">Specifications</a>
+            <a href="${specLink}#renoster">Pricing</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="trips.html">Trips</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="#quoteModal" class="modal-trigger">Get a quote</a>
+          </div>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© ${year} Compass Off Road Trailers</span>
+        <a href="#insuranceModal" class="modal-trigger">Terms &amp; conditions apply</a>
       </div>
     </div>
   </footer>`;
 
-  /* ---------- Modals ---------- */
-  const insuranceBody = `
-    <a href="https://insureafrica.co.za/" target="_blank" rel="noopener"><img class="partner-logo" src="${UP}2021/11/Insure-Africa-Logo_s.png" alt="InsureAfrica"></a>
-    <p><small>InsureAfrica Underwriting Managers (Pty) Ltd | A Licensed Financial Services Provider FSP 15059.</small></p>
-    <h4>Insure your trailer</h4>
-    <p>For an affordable once off payment, you can insure your trailer for two years against mechanical or electrical failure.</p>
-    <p>Leisure under 12 yrs - 2 yrs Trailco, aluminium sides, woodrot, powerpack, refrigerator, gas unit, interior lighting, microwave, wheel bearings, strip and quote, oils and consumables.</p>
-    <p><strong>Contact Jana directly: <a href="tel:0832727542">083 272 7542</a></strong></p>
-    <p>Visit <a href="https://insureafrica.co.za/" target="_blank" rel="noopener">insureafrica.co.za</a> for more information.</p>
-    <p><small>Terms &amp; Conditions Apply.</small></p>`;
-
+  /* ---------- Modals & floating UI ---------- */
   const modals = `
-  <div id="quoteModal" class="modal">
-    <i class="material-icons modal-close modal-close-x">close</i>
+  <div id="quoteModal" class="modal" aria-labelledby="quoteTitle">
+    <button class="modal-close modal-close-x" aria-label="Close"><i class="material-icons">close</i></button>
     <div class="modal-content">
-      <h2>Request a Quote</h2>
-      <form class="flat-form" id="quoteForm" data-subject="Quote request">
-        <div class="field"><input class="browser-default" type="text" name="Name" placeholder="Name & Surname" required aria-label="Name and surname"></div>
+      <h2 id="quoteTitle">Request a quote</h2>
+      <p class="sub">Tell us what you need — we build every trailer to order.</p>
+      <form class="form-c" id="quoteForm" data-subject="Quote request">
+        <div class="field"><input class="browser-default" type="text" name="Name" placeholder="Name & surname" autocomplete="name" required aria-label="Name and surname"></div>
         <div class="row-2">
-          <div class="field"><input class="browser-default" type="tel" name="Number" placeholder="Contact Number" required aria-label="Contact number"></div>
-          <div class="field"><input class="browser-default" type="email" name="Email" placeholder="Email Address" required aria-label="Email address"></div>
+          <div class="field"><input class="browser-default" type="tel" name="Number" placeholder="Contact number" autocomplete="tel" inputmode="tel" required aria-label="Contact number"></div>
+          <div class="field"><input class="browser-default" type="email" name="Email" placeholder="Email address" autocomplete="email" required aria-label="Email address"></div>
         </div>
-        <div class="field"><select name="Trailer" class="browser-default" required aria-label="Choose trailer">${trailerOptions('Choose Trailer')}</select></div>
-        <fieldset><legend>Select Interior Extras</legend><div class="checks">${checks('Interior extras', INTERIOR_EXTRAS)}</div></fieldset>
-        <fieldset><legend>Select Exterior Extras</legend><div class="checks">${checks('Exterior extras', EXTERIOR_EXTRAS)}</div></fieldset>
+        <div class="field"><select name="Trailer" class="browser-default" required aria-label="Choose trailer">${trailerOptions('Choose your trailer')}</select></div>
+        <fieldset><legend>Interior extras</legend>${chipChecks('Interior extras', INTERIOR_EXTRAS)}</fieldset>
+        <fieldset><legend>Exterior extras</legend>${chipChecks('Exterior extras', EXTERIOR_EXTRAS)}</fieldset>
         <div class="row-2">
           <div class="field"><select name="Financing" class="browser-default" aria-label="Request financing">
-            <option value="" disabled selected>Request Financing</option>
-            <option>Yes, send me financing options &amp; Info</option><option>No thanks</option></select></div>
+            <option value="" disabled selected>Financing?</option>
+            <option>Yes, send me financing options &amp; info</option><option>No thanks</option></select></div>
           <div class="field"><select name="Insurance" class="browser-default" aria-label="Request insurance">
-            <option value="" disabled selected>Request Insurance</option>
+            <option value="" disabled selected>Insurance?</option>
             <option>Yes, add trailer insurance to my quote (2 years)</option><option>No thanks</option></select></div>
         </div>
-        <div class="field"><textarea name="Notes" placeholder="Additional Notes" aria-label="Additional notes"></textarea></div>
-        <div class="actions"><button type="submit" class="btn btn-compass">submit request</button></div>
+        <div class="field"><textarea name="Notes" placeholder="Additional notes" aria-label="Additional notes"></textarea></div>
+        <button type="submit" class="btn-c btn-amber btn-block">Send quote request<i class="material-icons">send</i></button>
       </form>
     </div>
   </div>
 
-  <div id="insuranceModal" class="modal">
-    <i class="material-icons modal-close modal-close-x">close</i>
-    <div class="modal-content"><h2>Insurance</h2>${insuranceBody}</div>
-    <div class="modal-footer"><a href="#!" class="modal-close btn btn-compass">close</a></div>
+  <div id="insuranceModal" class="modal" aria-labelledby="insTitle">
+    <button class="modal-close modal-close-x" aria-label="Close"><i class="material-icons">close</i></button>
+    <div class="modal-content">
+      <h2 id="insTitle">Insurance</h2>
+      <a href="https://insureafrica.co.za/" target="_blank" rel="noopener"><img class="partner-logo" src="${UP}2021/11/Insure-Africa-Logo_s.png" alt="InsureAfrica"></a>
+      <p><small>InsureAfrica Underwriting Managers (Pty) Ltd | A Licensed Financial Services Provider FSP 15059.</small></p>
+      <h4>Insure your trailer</h4>
+      <p>For an affordable once off payment, you can insure your trailer for two years against mechanical or electrical failure.</p>
+      <p>Leisure under 12 yrs - 2 yrs Trailco, aluminium sides, woodrot, powerpack, refrigerator, gas unit, interior lighting, microwave, wheel bearings, strip and quote, oils and consumables.</p>
+      <p><strong>Contact Jana directly: <a href="tel:0832727542">083 272 7542</a></strong></p>
+      <p>Visit <a href="https://insureafrica.co.za/" target="_blank" rel="noopener">insureafrica.co.za</a> for more information.</p>
+      <p><small>Terms &amp; Conditions Apply.</small></p>
+    </div>
   </div>
 
-  <div id="financeModal" class="modal">
-    <i class="material-icons modal-close modal-close-x">close</i>
+  <div id="financeModal" class="modal" aria-labelledby="finTitle">
+    <button class="modal-close modal-close-x" aria-label="Close"><i class="material-icons">close</i></button>
     <div class="modal-content">
-      <h2>Finance</h2>
+      <h2 id="finTitle">Finance</h2>
       <img class="partner-logo" src="${UP}2021/02/FNI_Logo_n.jpg" alt="FNI Services">
       <h4>Finance your trailer</h4>
       <p>Compass Off-Road Trailers partnered up with FNI SERVICES to make your dream exploration a reality.</p>
       <p>Ask us for financing options when requesting a quote.</p>
     </div>
-    <div class="modal-footer"><a href="#quoteModal" class="modal-close modal-trigger btn btn-compass">request a quote</a></div>
+    <div class="modal-footer"><a href="#quoteModal" class="modal-close modal-trigger btn-c btn-amber">Request a quote</a></div>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -170,44 +173,86 @@
     <div class="lb-count"></div>
   </div>
 
-  <div class="whatsapp" id="whatsapp">
-    <a class="wa-btn" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ICONS.whatsapp}</a>
-    <span class="wa-tip">Have a question?</span>
+  <div class="action-bar" role="navigation" aria-label="Quick actions">
+    <a href="${SITE.phoneHref}"><i class="material-icons">call</i>Call</a>
+    <a href="${waLink}" class="wa" target="_blank" rel="noopener">${ICONS.whatsapp}WhatsApp</a>
+    <a href="#quoteModal" class="quote modal-trigger"><i class="material-icons">request_quote</i>Get a quote</a>
   </div>
+  <a class="whatsapp" id="whatsapp" href="${waLink}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ICONS.whatsapp}</a>
   <a href="#" class="to-top" id="toTop" aria-label="Back to top"><i class="material-icons">keyboard_arrow_up</i></a>`;
 
   /* ---------- Inject ---------- */
   document.getElementById('site-header').outerHTML = header;
   document.getElementById('site-footer').outerHTML = footer + modals;
 
-  /* Shared contact form markup for pages that include #contact-form-slot */
   const contactSlot = document.getElementById('contact-form-slot');
   if (contactSlot) {
     contactSlot.outerHTML = `
-      <form class="flat-form" id="contactForm" data-subject="Website enquiry">
-        <div class="field"><input class="browser-default" type="text" name="Name" placeholder="Name & Surname" required aria-label="Name and surname"></div>
+      <form class="form-c" id="contactForm" data-subject="Website enquiry">
+        <div class="field"><input class="browser-default" type="text" name="Name" placeholder="Name & surname" autocomplete="name" required aria-label="Name and surname"></div>
         <div class="row-2">
-          <div class="field"><input class="browser-default" type="email" name="Email" placeholder="Email Address" required aria-label="Email address"></div>
-          <div class="field"><input class="browser-default" type="tel" name="Number" placeholder="Number" aria-label="Number"></div>
+          <div class="field"><input class="browser-default" type="email" name="Email" placeholder="Email address" autocomplete="email" required aria-label="Email address"></div>
+          <div class="field"><input class="browser-default" type="tel" name="Number" placeholder="Phone number" autocomplete="tel" inputmode="tel" aria-label="Phone number"></div>
         </div>
-        <div class="field"><select name="Trailer" class="browser-default" aria-label="Select trailer">${trailerOptions('Select Trailer')}</select></div>
-        <div class="field"><textarea name="Message" placeholder="Message" required aria-label="Message"></textarea></div>
-        <div class="actions"><button type="submit" class="btn btn-compass">submit</button></div>
+        <div class="field"><select name="Trailer" class="browser-default" aria-label="Trailer of interest">${trailerOptions('Trailer of interest (optional)')}</select></div>
+        <div class="field grow"><textarea name="Message" placeholder="How can we help?" required aria-label="Message"></textarea></div>
+        <button type="submit" class="btn-c btn-veld btn-block">Send message<i class="material-icons">send</i></button>
       </form>`;
   }
   document.querySelectorAll('[data-social]').forEach(el => { el.outerHTML = socialHTML(el.dataset.social); });
+  document.querySelectorAll('[data-map]').forEach(el => { el.src = SITE.mapEmbed; });
 
-  /* ---------- Materialize init ---------- */
-  document.addEventListener('DOMContentLoaded', init);
-  if (document.readyState !== 'loading') init();
+  /* ---------- YouTube videos ----------
+     <div class="yt-videos" data-videos="id1,id2"> becomes a grid of click-to-play cards (thumbnail + play button).
+     The real YouTube player only loads when tapped, so pages stay fast on mobile data.
+     Landscape videos get 16:9 frames; YouTube Shorts (VIDEOS[id].short) get a separate grid of 9:16 frames. */
+  const ytCard = (id) => {
+    const v = (typeof VIDEOS !== 'undefined' && VIDEOS[id]) || { title: 'Compass Off Road video', short: false };
+    // Shorts thumbnails are pillarboxed 4:3 images; object-fit: cover crops them to the vertical frame.
+    // A missing size comes back as a 120x90 grey placeholder (not an error), so onload checks the size too.
+    const thumb = `https://i.ytimg.com/vi/${id}/${v.short ? 'sddefault' : 'maxresdefault'}.jpg`;
+    return `
+      <div class="yt ${v.short ? 'is-short' : ''} reveal">
+        <button type="button" class="yt-btn" data-yt="${id}" aria-label="Play video: ${v.title}">
+          <img src="${thumb}" alt="" loading="lazy" data-fallback="https://i.ytimg.com/vi/${id}/hqdefault.jpg"
+               onload="if(this.naturalWidth<=120&&this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}"
+               onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}">
+          <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e8a33d"/><path d="M45 24 27 14v20z" fill="#2b2118"/></svg></span>
+          <span class="yt-title">${v.short ? '<span class="yt-tag">Short</span>' : ''}${v.title}</span>
+        </button>
+      </div>`;
+  };
+  document.querySelectorAll('.yt-videos').forEach(box => {
+    const ids = box.dataset.videos.split(',').map(s => s.trim()).filter(Boolean);
+    const isShort = (id) => typeof VIDEOS !== 'undefined' && VIDEOS[id] && VIDEOS[id].short;
+    const wide = ids.filter(id => !isShort(id)), shorts = ids.filter(isShort);
+    box.innerHTML =
+      (wide.length ? `<div class="yt-grid n${wide.length}">${wide.map(ytCard).join('')}</div>` : '') +
+      (shorts.length ? `<div class="yt-grid shorts">${shorts.map(ytCard).join('')}</div>` : '');
+  });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-yt]');
+    if (!btn) return;
+    const id = btn.dataset.yt;
+    const f = document.createElement('iframe');
+    // A referrer is required by YouTube's embed player (otherwise "Error 153"); playsinline keeps iPhones from forcing fullscreen.
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+    f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+    f.focus();
+  });
+
+  /* ---------- Init ---------- */
   let inited = false;
   function init() {
     if (inited) return; inited = true;
     if (window.M) {
       M.Sidenav.init(document.querySelectorAll('.sidenav'), { edge: 'right' });
-      M.Dropdown.init(document.querySelectorAll('.dropdown-trigger'), { coverTrigger: false, hover: true, constrainWidth: false });
       M.Modal.init(document.querySelectorAll('.modal'), { opacity: .6 });
-      M.Collapsible.init(document.querySelectorAll('.collapsible'));
+      M.Collapsible.init(document.querySelectorAll('.collapsible'), { accordion: false });
     }
     wireQuoteButtons();
     wireForms();
@@ -215,9 +260,163 @@
     wireCounters();
     wireReveal();
     wireLightbox();
+    wireDeviceTweaks();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* Device-specific behaviour: touch dropdowns, rotation, data saving */
+  function wireDeviceTweaks() {
+    const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    // iPad (and touch laptops) can't hover: first tap on "Trailers" opens the dropdown, second tap follows the link.
+    document.querySelectorAll('.main-menu .has-sub > a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        if (!touch) return;
+        const li = a.parentElement;
+        if (!li.classList.contains('open')) { e.preventDefault(); li.classList.add('open'); }
+      });
+    });
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('.main-menu .has-sub.open').forEach(li => { if (!li.contains(e.target)) li.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.main-menu .has-sub.open').forEach(li => li.classList.remove('open'));
+    });
+
+    // Rotating an iPad to landscape shows the full menu, so close the side menu if it was open.
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onWide = () => {
+      if (!wide.matches || !window.M) return;
+      const sn = M.Sidenav.getInstance(document.getElementById('mobileNav'));
+      if (sn && sn.isOpen) sn.close();
+    };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+
+    wireHeroIntro();
+    wireHeroFlag();
   }
 
-  /* Quote buttons may preselect a trailer: <a data-quote="renoster"> */
+  /* ---------- Waving flag (home hero, top right) ----------
+     Slices .flag-cloth into vertical strips that each show their slice of the flag image.
+     CSS animates every strip with a delay (--i) and an amplitude (--amp) that grows away from the pole. */
+  function wireHeroFlag() {
+    const flag = document.querySelector('.hero-flag');
+    const cloth = flag && flag.querySelector('.flag-cloth');
+    if (!cloth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // static flag stays
+    const N = window.innerWidth < 768 ? 18 : 30;
+    let html = '';
+    for (let i = 0; i < N; i++) {
+      const amp = Math.pow(i / (N - 1), 0.85).toFixed(3); // the hoist edge (on the pole) barely moves
+      html += `<span class="flag-strip" style="--i:${i};--amp:${amp};width:calc(var(--fw) / ${N} + 1px);background-position:calc(var(--fw) * ${(-i / N).toFixed(4)}) 0"></span>`;
+    }
+    cloth.innerHTML = html;
+    cloth.classList.add('sliced');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => flag.classList.toggle('paused', !e.isIntersecting)).observe(flag);
+    }
+  }
+
+  /* ---------- Home hero intro ----------
+     Plays once: CSS drops the camera onto the caravan (.play, see style.css "Home hero intro"),
+     this kicks up dust at the wheels on impact, then .done leaves the final frame static. */
+  function wireHeroIntro() {
+    const hero = document.querySelector('.hero.intro');
+    if (!hero) return;
+    const img = hero.querySelector('.hero-img');
+    const canvas = hero.querySelector('.hero-dust');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const IMPACT_MS = 1870;   // 52% of the 3.6s heroDrop animation
+    const TOTAL_MS = 5800;    // when everything has settled
+    const finish = () => { hero.classList.remove('play'); hero.classList.add('done'); };
+
+    if (reduce) { finish(); return; }
+
+    let started = false;
+    const start = () => {
+      if (started) return; started = true;
+      hero.classList.add('play');
+      setTimeout(() => dustBurst(), IMPACT_MS);
+      setTimeout(finish, TOTAL_MS);
+    };
+    if (img.complete && img.naturalWidth) start();
+    else {
+      img.addEventListener('load', start, { once: true });
+      img.addEventListener('error', finish, { once: true });
+      setTimeout(start, 2500); // slow connection: don't hold the opening frame forever
+    }
+
+    function dustBurst() {
+      const ctx = canvas && canvas.getContext && canvas.getContext('2d');
+      if (!ctx || document.hidden) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = hero.clientWidth, H = hero.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Map a point in the source photo (0..1) to the screen, honouring object-fit: cover + object-position.
+      const IW = img.naturalWidth || 1920, IH = img.naturalHeight || 800;
+      const pos = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      const s = Math.max(W / IW, H / IH), dw = IW * s, dh = IH * s;
+      const ox = (W - dw) * (isNaN(pos[0]) ? .5 : pos[0]), oy = (H - dh) * (isNaN(pos[1]) ? .5 : pos[1]);
+      const at = (u, v) => [ox + u * dw, oy + v * dh];
+
+      // Where the caravan meets the sand in the photo: main wheel, jockey wheel, and the ground under the body.
+      const sources = [[.57, .86, 1.0], [.36, .91, .55], [.46, .84, .7], [.66, .84, .6], [.76, .88, .35]];
+      const unit = Math.max(.6, Math.min(1.6, dh / 800));      // particle size follows the photo's on-screen scale
+      const count = W < 768 ? 90 : 170;
+
+      // Soft sand-coloured puff sprite, drawn once
+      const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+      const sg = spr.getContext('2d'), grad = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(222,190,142,.9)'); grad.addColorStop(.45, 'rgba(210,174,124,.45)'); grad.addColorStop(1, 'rgba(200,165,115,0)');
+      sg.fillStyle = grad; sg.fillRect(0, 0, 64, 64);
+
+      const parts = [];
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      for (let i = 0; i < count; i++) {
+        // pick a source weighted by its strength
+        let r = Math.random() * 3.2, src = sources[0];
+        for (const sc of sources) { r -= sc[2]; if (r <= 0) { src = sc; break; } }
+        const [x, y] = at(src[0] + rnd(-.03, .03), src[1] + rnd(-.015, .01));
+        const dir = Math.random() < .5 ? -1 : 1;
+        parts.push({
+          x, y, delay: rnd(0, 380),                                 // emitted over ~0.4s after impact
+          vx: dir * rnd(40, 340) * unit, vy: -rnd(60, 300) * unit,  // outward and up, billowing around the body
+          r: rnd(18, 56) * unit, grow: rnd(.35, .8),
+          life: rnd(2000, 3400), a: rnd(.5, .95)
+        });
+      }
+
+      const t0 = performance.now();
+      let last = t0;
+      const frame = (now) => {
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        const el = now - t0;
+        ctx.clearRect(0, 0, W, H);
+        let alive = 0;
+        for (const p of parts) {
+          const t = el - p.delay;
+          if (t < 0) { alive++; continue; }
+          if (t > p.life) continue;
+          alive++;
+          const k = t / p.life;
+          p.vx *= Math.pow(.18, dt);  // air drag
+          p.vy *= Math.pow(.25, dt);
+          p.vy += 40 * unit * dt;     // dust drifts back down as it settles
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          const rad = p.r * (1 + p.grow * k * 2.2);
+          ctx.globalAlpha = p.a * Math.min(1, t / 120) * Math.pow(1 - k, 1.6);
+          ctx.drawImage(spr, p.x - rad, p.y - rad, rad * 2, rad * 2);
+        }
+        ctx.globalAlpha = 1;
+        if (alive && el < 4200) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      };
+      requestAnimationFrame(frame);
+    }
+  }
+
+  /* Quote buttons can preselect a trailer: <a data-quote="renoster"> */
   function wireQuoteButtons() {
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-quote]');
@@ -230,22 +429,19 @@
     });
   }
 
-  /* Forms: there is no server here, so compose an email in the visitor's mail app */
+  /* No server: compose an email in the visitor's mail app */
   function wireForms() {
-    document.querySelectorAll('form.flat-form').forEach(form => {
+    document.querySelectorAll('form.form-c').forEach(form => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const data = new FormData(form);
-        const lines = [];
         const grouped = {};
-        for (const [k, v] of data.entries()) {
-          if (!v) continue;
-          (grouped[k] = grouped[k] || []).push(v);
+        for (const [k, v] of new FormData(form).entries()) {
+          if (v) (grouped[k] = grouped[k] || []).push(v);
         }
-        Object.entries(grouped).forEach(([k, v]) => lines.push(`${k}: ${v.join(', ')}`));
+        const body = Object.entries(grouped).map(([k, v]) => `${k}: ${v.join(', ')}`).join('\n');
         const subject = `${form.dataset.subject} - ${grouped.Name ? grouped.Name[0] : ''}`;
-        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-        if (window.M) M.toast({ html: 'Thank you! Your email app will open to send your message.', displayLength: 5000 });
+        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (window.M) M.toast({ html: 'Thanks! Your email app will open to send this.', displayLength: 5000 });
         form.reset();
         const modal = form.closest('.modal');
         if (modal) M.Modal.getInstance(modal).close();
@@ -258,13 +454,13 @@
     const top = document.getElementById('toTop');
     const onScroll = () => {
       const y = window.scrollY;
-      hdr.classList.toggle('shrink', y > 60);
-      top.classList.toggle('show', y > 600);
+      hdr.classList.toggle('scrolled', y > 10);
+      top.classList.toggle('show', y > 800);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     top.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    setTimeout(() => document.getElementById('whatsapp').classList.add('show'), 3000);
+    setTimeout(() => document.getElementById('whatsapp').classList.add('show'), 2500);
   }
 
   function wireCounters() {
@@ -276,10 +472,10 @@
         const c = en.target; io.unobserve(c);
         const target = +c.dataset.value || 7;
         const pct = +c.dataset.percent || 70;
-        c.querySelector('.bar').style.strokeDashoffset = 327 - 327 * pct / 100;
+        c.querySelector('.bar').style.strokeDashoffset = 289 - 289 * pct / 100;
         const num = c.querySelector('.num');
         let n = 0;
-        const step = () => { n++; num.textContent = n; if (n < target) setTimeout(step, 1800 / target); };
+        const step = () => { n++; num.textContent = n; if (n < target) setTimeout(step, 1500 / target); };
         step();
       });
     }, { threshold: .4 });
@@ -291,23 +487,27 @@
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: .12 });
+    }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
     els.forEach(e => io.observe(e));
   }
 
-  /* ---------- Lightbox ----------
-     Any element with data-lightbox="group" and data-src opens a viewer over its group. */
+  /* Lightbox: elements with data-lightbox="group" (+ data-src or href) open a viewer over their group */
   function wireLightbox() {
     const lb = document.getElementById('lightbox');
     const img = lb.querySelector('img');
     const count = lb.querySelector('.lb-count');
-    let list = [], idx = 0;
+    let list = [], idx = 0, lastFocus = null;
     const show = () => { img.src = list[idx]; count.textContent = `${idx + 1} / ${list.length}`; };
     window.openLightbox = (srcs, start) => {
+      lastFocus = document.activeElement;
       list = srcs; idx = start || 0; show();
       lb.classList.add('open'); document.body.style.overflow = 'hidden';
+      lb.querySelector('.lb-close').focus();
     };
-    const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; img.src = ''; };
+    const close = () => {
+      lb.classList.remove('open'); document.body.style.overflow = ''; img.src = '';
+      if (lastFocus) lastFocus.focus();
+    };
     const move = (d) => { idx = (idx + d + list.length) % list.length; show(); };
     lb.querySelector('.lb-close').onclick = close;
     lb.querySelector('.lb-prev').onclick = (e) => { e.stopPropagation(); move(-1); };
@@ -335,4 +535,16 @@
       openLightbox(group.map(g => g.dataset.src || g.getAttribute('href')), group.indexOf(el));
     });
   }
+
+  /* Simple swipe helper used by page scripts */
+  window.onSwipe = (el, fn) => {
+    let sx = null;
+    el.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) fn(dx < 0 ? 1 : -1);
+      sx = null;
+    });
+  };
 })();
